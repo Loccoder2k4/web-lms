@@ -1,0 +1,12 @@
+{
+  "name": "lms-html-node",
+  "version": "1.0.0",
+  "description": "Simple LMS demo with HTML, CSS, and Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini LMS</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">L</span>
+          <div>
+            <p class="eyebrow">Simple learning platform</p>
+            <h1>Mini LMS Dashboard</h1>
+          </div>
+        </div>
+        <a class="ghost-link" href="#workspace">Open Workspace</a>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="badge">HTML + CSS frontend</p>
+          <h2>Study, track progress, and submit small tasks in one simple page.</h2>
+          <p class="hero-text">
+            This version is intentionally lightweight: plain frontend files, a small Node.js API,
+            and file-based data storage for easy learning and easy editing.
+          </p>
+        </div>
+
+        <div class="stats-panel" id="statsPanel">
+          <article class="stat-card">
+            <span>Total courses</span>
+            <strong id="totalCourses">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Total lessons</span>
+            <strong id="totalLessons">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Enrollments</span>
+            <strong id="totalEnrollments">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Submissions</span>
+            <strong id="totalSubmissions">0</strong>
+          </article>
+        </div>
+      </section>
+    </header>
+
+    <main id="workspace" class="layout">
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Course list</p>
+            <h3>Available courses</h3>
+          </div>
+          <p class="subtle">Click a course to inspect its lessons.</p>
+        </div>
+        <div id="courseList" class="course-list"></div>
+      </section>
+
+      <section class="panel panel-accent">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Lesson details</p>
+            <h3 id="courseTitle">Choose a course</h3>
+          </div>
+          <p id="courseDescription" class="subtle">Course information will appear here.</p>
+        </div>
+        <div id="lessonList" class="lesson-list empty-state">
+          Select a course to see its lessons and summary.
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">News</p>
+            <h3>Announcements</h3>
+          </div>
+        </div>
+        <div id="announcementList" class="announcement-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Student actions</p>
+            <h3>Quick enrollment</h3>
+          </div>
+        </div>
+        <form id="enrollForm" class="form-grid">
+          <label>
+            Student name
+            <input type="text" id="enrollName" placeholder="Enter your name" required />
+          </label>
+          <label>
+            Course
+            <select id="enrollCourse" required></select>
+          </label>
+          <button type="submit" class="primary-btn">Enroll now</button>
+        </form>
+        <p id="enrollMessage" class="form-message"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Practice submission</p>
+            <h3>Send a short learning note</h3>
+          </div>
+        </div>
+        <form id="submissionForm" class="form-grid">
+          <label>
+            Student name
+            <input type="text" id="submissionName" placeholder="Enter your name" required />
+          </label>
+          <label>
+            Course
+            <select id="submissionCourse" required></select>
+          </label>
+          <label class="full-width">
+            Reflection note
+            <textarea
+              id="submissionNote"
+              rows="4"
+              placeholder="What did you learn today?"
+              required
+            ></textarea>
+          </label>
+          <button type="submit" class="primary-btn">Submit note</button>
+        </form>
+        <p id="submissionMessage" class="form-message"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Recent activity</p>
+            <h3>Latest submissions</h3>
+          </div>
+        </div>
+        <div id="submissionList" class="submission-list"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

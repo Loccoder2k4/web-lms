@@ -1,0 +1,116 @@
+{
+  "announcements": [
+    {
+      "id": 1,
+      "title": "Welcome to the mini LMS",
+      "content": "This demo helps students follow courses, read lessons, and submit small tasks.",
+      "date": "2026-05-18"
+    },
+    {
+      "id": 2,
+      "title": "Weekly reminder",
+      "content": "Complete at least one lesson and one practice submission this week.",
+      "date": "2026-05-17"
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "title": "Web Basics",
+      "category": "Frontend",
+      "teacher": "Ms. Linh",
+      "progress": 65,
+      "description": "Learn the foundations of HTML, CSS, and basic page structure.",
+      "lessons": [
+        {
+          "id": 101,
+          "title": "HTML Structure",
+          "duration": "25 min",
+          "summary": "Build semantic layouts with headers, sections, articles, and forms."
+        },
+        {
+          "id": 102,
+          "title": "CSS Styling",
+          "duration": "30 min",
+          "summary": "Style typography, spacing, and cards to make pages readable and clean."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Node.js Starter",
+      "category": "Backend",
+      "teacher": "Mr. Khoa",
+      "progress": 40,
+      "description": "Understand routing, JSON APIs, and simple data persistence in Node.js.",
+      "lessons": [
+        {
+          "id": 201,
+          "title": "Create a Server",
+          "duration": "20 min",
+          "summary": "Start a web server and return HTML or JSON responses."
+        },
+        {
+          "id": 202,
+          "title": "Work with Data",
+          "duration": "35 min",
+          "summary": "Read and write a small JSON file to simulate a lightweight database."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Study Skills",
+      "category": "Productivity",
+      "teacher": "Ms. Nhi",
+      "progress": 82,
+      "description": "Plan your week, keep focus, and track tasks like a good online learner.",
+      "lessons": [
+        {
+          "id": 301,
+          "title": "Weekly Planning",
+          "duration": "15 min",
+          "summary": "Break work into small sessions and set realistic study goals."
+        },
+        {
+          "id": 302,
+          "title": "Reflection Notes",
+          "duration": "10 min",
+          "summary": "Write short notes after learning to remember what matters."
+        }
+      ]
+    }
+  ],
+  "enrollments": [
+    {
+      "id": 1,
+      "studentName": "Demo Student",
+      "courseId": 1,
+      "createdAt": "2026-05-18T08:00:00.000Z"
+    },
+    {
+      "id": 1779087966351,
+      "studentName": "Loc Demo",
+      "courseId": 2,
+      "createdAt": "2026-05-18T07:06:06.351Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": 1,
+      "studentName": "Demo Student",
+      "courseId": 1,
+      "courseTitle": "Web Basics",
+      "note": "I finished the HTML structure practice.",
+      "createdAt": "2026-05-18T09:00:00.000Z"
+    },
+    {
+      "id": 1779087966395,
+      "studentName": "Loc Demo",
+      "courseId": 2,
+      "courseTitle": "Node.js Starter",
+      "note": "I finished the Node.js starter lesson.",
+      "createdAt": "2026-05-18T07:06:06.395Z"
+    }
+  ]
+}
