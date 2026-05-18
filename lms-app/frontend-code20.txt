@@ -1,0 +1,3981 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+eslint.config.js
+index.html
+package.json
+public/favicon.ico.jpg
+public/favicon.svg
+public/icons.svg
+public/logo.svg
+public/logotron.jpg
+public/logotron1.png
+README.md
+src/App.css
+src/App.jsx
+src/assets/hero.png
+src/assets/logo.jpg
+src/assets/logo.JPG.jpg
+src/assets/react.svg
+src/assets/vite.svg
+src/components/AdminRoute.jsx
+src/components/Navbar.jsx
+src/features/admin/AdminDashboard.jsx
+src/features/admin/ClassroomManager.jsx
+src/features/admin/EnrollmentManager.jsx
+src/features/auth/Login.jsx
+src/features/auth/Register.jsx
+src/features/courses/CourseDetail.jsx
+src/features/courses/CourseList.jsx
+src/features/courses/Courselist1.jsx
+src/features/courses/CreateCourse1.jsx
+src/features/courses/GradeBoard.jsx
+src/features/forum/Forum.jsx
+src/i18n/LanguageContext.jsx
+src/index.css
+src/lib/api.js
+src/lib/auth.js
+src/main.jsx
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="eslint.config.js">
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        ecmaFeatures: { jsx: true },
+        sourceType: 'module',
+      },
+    },
+    rules: {
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+    },
+  },
+])
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <link rel="icon" type="image/jpeg" href="/logotron1.png" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>Học Viện Kỹ Thuật Và Công Nghệ An Ninh - LMS</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "lms-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.1.0",
+    "antd": "^6.3.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.0",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "vite": "^8.0.0"
+  },
+  "overrides": {
+    "react": "$react",
+    "react-dom": "$react-dom"
+  }
+}
+</file>
+
+<file path="public/favicon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+</file>
+
+<file path="public/icons.svg">
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bluesky-icon" viewBox="0 0 16 17">
+    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
+    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
+  </symbol>
+  <symbol id="discord-icon" viewBox="0 0 20 19">
+    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
+  </symbol>
+  <symbol id="documentation-icon" viewBox="0 0 21 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
+  </symbol>
+  <symbol id="github-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
+  </symbol>
+  <symbol id="social-icon" viewBox="0 0 20 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
+  </symbol>
+  <symbol id="x-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+</file>
+
+<file path="public/logo.svg">
+
+</file>
+
+<file path="README.md">
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+</file>
+
+<file path="src/App.css">
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+</file>
+
+<file path="src/App.jsx">
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Layout, Typography, Row, Col, Card } from 'antd';
+import {
+  SafetyCertificateOutlined,
+  BookOutlined,
+  TeamOutlined,
+} from '@ant-design/icons';
+import logoTruong from './assets/logo.JPG.jpg';
+import Navbar from './components/Navbar';
+import Login from './features/auth/Login';
+import Forum from './features/forum/Forum';
+import Courselist1 from './features/courses/Courselist1';
+import CourseDetail from './features/courses/CourseDetail';
+import AdminRoute from './components/AdminRoute';
+import AdminDashboard from './features/admin/AdminDashboard';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+
+const { Content, Footer } = Layout;
+const { Title, Paragraph } = Typography;
+
+const Home = () => {
+  const { locale } = useLanguage();
+
+  const copy =
+    locale === 'en'
+      ? {
+          title: 'ACADEMY OF SECURITY TECHNOLOGY',
+          subtitle:
+            'An online learning management platform for lecturers, students, and academic affairs offices.',
+          securityTitle: 'Security',
+          securityDescription:
+            'Manage learning materials and class information on a centralized platform.',
+          contentTitle: 'Learning Resources',
+          contentDescription:
+            'Organize lectures by course, chapter, lesson, and attached materials.',
+          classTitle: 'Class Management',
+          classDescription:
+            'Support class assignment, course allocation, progress tracking, and grade management.',
+        }
+      : {
+          title: 'HỌC VIỆN KỸ THUẬT VÀ CÔNG NGHỆ AN NINH',
+          subtitle:
+            'Hệ thống quản lý học tập trực tuyến dành cho giảng viên, học viên và phòng đào tạo.',
+          securityTitle: 'Bảo mật',
+          securityDescription:
+            'Quản lý học liệu và thông tin lớp học trên một hệ thống tập trung.',
+          contentTitle: 'Học liệu',
+          contentDescription:
+            'Tổ chức bài giảng theo môn học, chương, bài học và tài liệu đính kèm.',
+          classTitle: 'Quản lý lớp',
+          classDescription:
+            'Hỗ trợ phân lớp, giao môn, theo dõi tiến độ và quản lý bảng điểm.',
+        };
+
+  return (
+    <div style={{ padding: 0, textAlign: 'center' }}>
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #002140 0%, #005A9E 100%)',
+          padding: '80px 20px',
+          color: 'white',
+          boxShadow: '0 4px 10px rgba(0,0,0,0.2)',
+        }}
+      >
+        <img
+          src={logoTruong}
+          alt="Logo trường"
+          style={{
+            width: '120px',
+            height: '120px',
+            marginBottom: '20px',
+            backgroundColor: 'white',
+            borderRadius: '50%',
+            padding: '10px',
+            objectFit: 'contain',
+          }}
+        />
+        <Title
+          level={1}
+          style={{
+            color: '#ffffff',
+            fontWeight: 'bold',
+            textTransform: 'uppercase',
+            margin: 0,
+          }}
+        >
+          {copy.title}
+        </Title>
+        <Paragraph
+          style={{
+            color: '#e6f7ff',
+            fontSize: '18px',
+            marginTop: '15px',
+            maxWidth: '800px',
+            margin: '15px auto 0',
+          }}
+        >
+          {copy.subtitle}
+        </Paragraph>
+      </div>
+
+      <div style={{ maxWidth: '1200px', margin: '50px auto', padding: '0 20px' }}>
+        <Row gutter={[32, 32]} justify="center">
+          <Col xs={24} sm={8}>
+            <Card
+              hoverable
+              bordered={false}
+              style={{
+                borderRadius: '12px',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                height: '100%',
+              }}
+            >
+              <SafetyCertificateOutlined
+                style={{ fontSize: '40px', color: '#1890ff', marginBottom: '15px' }}
+              />
+              <Title level={4}>{copy.securityTitle}</Title>
+              <Paragraph type="secondary">{copy.securityDescription}</Paragraph>
+            </Card>
+          </Col>
+          <Col xs={24} sm={8}>
+            <Card
+              hoverable
+              bordered={false}
+              style={{
+                borderRadius: '12px',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                height: '100%',
+              }}
+            >
+              <BookOutlined
+                style={{ fontSize: '40px', color: '#1890ff', marginBottom: '15px' }}
+              />
+              <Title level={4}>{copy.contentTitle}</Title>
+              <Paragraph type="secondary">{copy.contentDescription}</Paragraph>
+            </Card>
+          </Col>
+          <Col xs={24} sm={8}>
+            <Card
+              hoverable
+              bordered={false}
+              style={{
+                borderRadius: '12px',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                height: '100%',
+              }}
+            >
+              <TeamOutlined
+                style={{ fontSize: '40px', color: '#1890ff', marginBottom: '15px' }}
+              />
+              <Title level={4}>{copy.classTitle}</Title>
+              <Paragraph type="secondary">{copy.classDescription}</Paragraph>
+            </Card>
+          </Col>
+        </Row>
+      </div>
+    </div>
+  );
+};
+
+const MainLayoutWrapper = ({ children }) => {
+  const { locale } = useLanguage();
+
+  return (
+    <Layout style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
+      <Navbar />
+      <Content style={{ padding: 0 }}>{children}</Content>
+      <Footer
+        style={{
+          textAlign: 'center',
+          backgroundColor: '#002140',
+          color: '#ffffff',
+          padding: '24px 50px',
+          marginTop: 'auto',
+        }}
+      >
+        <strong>HỌC VIỆN KỸ THUẬT VÀ CÔNG NGHỆ AN NINH</strong>
+        <br />
+        {locale === 'en'
+          ? 'Learning Management System (LMS) 2026'
+          : 'Hệ thống Quản lý Học tập (LMS) 2026'}
+      </Footer>
+    </Layout>
+  );
+};
+
+const AppRoutes = () => (
+  <BrowserRouter>
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <MainLayoutWrapper>
+            <Home />
+          </MainLayoutWrapper>
+        }
+      />
+      <Route
+        path="/courses"
+        element={
+          <MainLayoutWrapper>
+            <Courselist1 />
+          </MainLayoutWrapper>
+        }
+      />
+      <Route
+        path="/forum"
+        element={
+          <MainLayoutWrapper>
+            <Forum />
+          </MainLayoutWrapper>
+        }
+      />
+      <Route
+        path="/login"
+        element={
+          <MainLayoutWrapper>
+            <Login />
+          </MainLayoutWrapper>
+        }
+      />
+      <Route
+        path="/course/:courseId"
+        element={
+          <MainLayoutWrapper>
+            <CourseDetail />
+          </MainLayoutWrapper>
+        }
+      />
+      <Route
+        path="/admin/*"
+        element={
+          <AdminRoute>
+            <AdminDashboard />
+          </AdminRoute>
+        }
+      />
+    </Routes>
+  </BrowserRouter>
+);
+
+const App = () => (
+  <LanguageProvider>
+    <AppRoutes />
+  </LanguageProvider>
+);
+
+export default App;
+</file>
+
+<file path="src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="src/assets/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.parenthesis{fill:#000}@media (prefers-color-scheme:dark){.parenthesis{fill:#fff}}</style><path fill="#9135ff" d="M40.151 45.71c-.663.844-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.493c-.92 0-1.457-1.04-.92-1.788l7.479-10.471c1.07-1.498 0-3.578-1.842-3.578H15.443c-.92 0-1.456-1.04-.92-1.788l9.696-13.576c.213-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.472c-1.07 1.497 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.087.89 1.83L40.153 45.712z"/><mask id="a" width="48" height="47" x="14" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M40.047 45.71c-.663.843-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.389c-.92 0-1.457-1.04-.92-1.788l7.479-10.472c1.07-1.497 0-3.578-1.842-3.578H15.34c-.92 0-1.456-1.04-.92-1.788l9.696-13.575c.213-.297.556-.474.92-.474H53.93c.92 0 1.456 1.04.92 1.788L47.37 13.03c-1.07 1.498 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.088.89 1.831L40.049 45.712z"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#eee6ff" rx="5.508" ry="14.704" transform="rotate(269.814 20.96 11.29)scale(-1 1)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#eee6ff" rx="10.399" ry="29.851" transform="rotate(89.814 -16.902 -8.275)scale(1 -1)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#8900ff" rx="5.508" ry="30.487" transform="rotate(89.814 -19.197 -7.127)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.928 4.177)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.738 5.52)scale(1 -1)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#eee6ff" rx="14.072" ry="22.078" transform="rotate(93.35 31.245 55.578)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx="14.592" cy="9.743" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(39.51 14.592 9.743)"/></g><g filter="url(#k)"><ellipse cx="61.728" cy="-5.321" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 61.728 -5.32)"/></g><g filter="url(#l)"><ellipse cx="55.618" cy="7.104" fill="#00c2ff" rx="5.971" ry="9.665" transform="rotate(37.892 55.618 7.104)"/></g><g filter="url(#m)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#n)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#o)"><ellipse cx="49.857" cy="30.678" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 49.857 30.678)"/></g><g filter="url(#p)"><ellipse cx="52.623" cy="33.171" fill="#00c2ff" rx="5.971" ry="15.297" transform="rotate(37.892 52.623 33.17)"/></g></g><path d="M6.919 0c-9.198 13.166-9.252 33.575 0 46.789h6.215c-9.25-13.214-9.196-33.623 0-46.789zm62.424 0h-6.215c9.198 13.166 9.252 33.575 0 46.789h6.215c9.25-13.214 9.196-33.623 0-46.789" class="parenthesis"/><defs><filter id="b" width="60.045" height="41.654" x="-5.564" y="16.92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-40.407" y="-6.762" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-35.435" y="2.801" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-30.84" y="20.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-29.307" y="21.949" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="29.961" y="-17.13" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-13.43" y="-22.082" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="34.321" y="-37.644" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="38.847" y="-10.552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="22.45" y="-1.645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="32.919" y="11.36" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter></defs></svg>
+</file>
+
+<file path="src/components/AdminRoute.jsx">
+import React from 'react';
+import { Navigate } from 'react-router-dom';
+import { message } from 'antd';
+import { getStoredUser, isAdmin } from '../lib/auth';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const AdminRoute = ({ children }) => {
+  const user = getStoredUser();
+  const { locale } = useLanguage();
+
+  if (!isAdmin(user)) {
+    message.error(
+      locale === 'en'
+        ? 'Access denied: this area is for administrators only.'
+        : 'Truy cập bị từ chối: khu vực này chỉ dành cho quản trị viên.',
+    );
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+};
+
+export default AdminRoute;
+</file>
+
+<file path="src/components/Navbar.jsx">
+import React from 'react';
+import { Menu, Button, Space, Dropdown } from 'antd';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { DownOutlined, FlagFilled } from '@ant-design/icons';
+import logoTruong from '../assets/logo.JPG.jpg';
+import {
+  clearStoredUser,
+  getRoleLabel,
+  getStoredUser,
+  isAdmin,
+} from '../lib/auth';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const Navbar = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const currentUser = getStoredUser();
+  const { locale, setLocale } = useLanguage();
+
+  const copy =
+    locale === 'en'
+      ? {
+          academy: 'ACADEMY OF SECURITY TECHNOLOGY',
+          system: 'Learning Management System (LMS)',
+          home: 'Home',
+          courses: 'Courses',
+          forum: 'Forum',
+          admin: 'Admin',
+          login: 'Sign In',
+          logout: 'Sign Out',
+          short: 'EN',
+          english: 'English (en)',
+          vietnamese: 'Vietnamese (vi)',
+        }
+      : {
+          academy: 'HỌC VIỆN KỸ THUẬT VÀ CÔNG NGHỆ AN NINH',
+          system: 'Hệ thống Quản lý Học tập (LMS)',
+          home: 'Trang chủ',
+          courses: 'Bài giảng',
+          forum: 'Diễn đàn',
+          admin: 'Trang quản trị',
+          login: 'Đăng nhập',
+          logout: 'Đăng xuất',
+          short: 'VI',
+          english: 'English (en)',
+          vietnamese: 'Vietnamese (vi)',
+        };
+
+  const handleLogout = () => {
+    clearStoredUser();
+    navigate('/login');
+    window.location.reload();
+  };
+
+  let selectedKey = 'home';
+  if (
+    location.pathname.startsWith('/courses') ||
+    location.pathname.startsWith('/course/')
+  ) {
+    selectedKey = 'courses';
+  } else if (location.pathname.startsWith('/forum')) {
+    selectedKey = 'forum';
+  } else if (location.pathname.startsWith('/admin')) {
+    selectedKey = 'admin';
+  }
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        padding: '0 40px',
+        backgroundColor: '#001529',
+        height: '80px',
+        boxShadow: '0 2px 10px rgba(0,0,0,0.3)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 1000,
+      }}
+    >
+      <div
+        style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}
+        onClick={() => navigate('/')}
+      >
+        <img
+          src={logoTruong}
+          alt="Logo"
+          style={{
+            height: '55px',
+            marginRight: '15px',
+            borderRadius: '50%',
+            backgroundColor: 'white',
+            padding: '5px',
+          }}
+        />
+        <div style={{ lineHeight: '1.2' }}>
+          <div
+            style={{
+              color: 'white',
+              fontWeight: 'bold',
+              fontSize: '15px',
+              letterSpacing: '0.5px',
+            }}
+          >
+            {copy.academy}
+          </div>
+          <div
+            style={{
+              color: '#1890ff',
+              fontSize: '11px',
+              fontWeight: '500',
+              marginTop: '2px',
+            }}
+          >
+            {copy.system}
+          </div>
+        </div>
+      </div>
+
+      <Menu
+        theme="dark"
+        mode="horizontal"
+        selectedKeys={[selectedKey]}
+        style={{
+          flex: 1,
+          borderBottom: 'none',
+          fontSize: '18px',
+          lineHeight: '80px',
+          marginLeft: '30px',
+          backgroundColor: 'transparent',
+        }}
+      >
+        <Menu.Item key="home" style={{ padding: '0 20px' }}>
+          <Link to="/">{copy.home}</Link>
+        </Menu.Item>
+        <Menu.Item key="courses" style={{ padding: '0 20px' }}>
+          <Link to="/courses">{copy.courses}</Link>
+        </Menu.Item>
+        <Menu.Item key="forum" style={{ padding: '0 20px' }}>
+          <Link to="/forum">{copy.forum}</Link>
+        </Menu.Item>
+
+        {isAdmin(currentUser) && (
+          <Menu.Item key="admin" style={{ padding: '0 20px' }}>
+            <Link to="/admin">{copy.admin}</Link>
+          </Menu.Item>
+        )}
+      </Menu>
+
+      <Space size="large">
+        <Dropdown
+          menu={{
+            items: [
+              { key: 'en', label: copy.english },
+              { key: 'vi', label: copy.vietnamese },
+            ],
+            selectedKeys: [locale],
+            onClick: ({ key }) => setLocale(key),
+          }}
+          trigger={['click']}
+          placement="bottomRight"
+        >
+          <Button
+            size="large"
+            style={{
+              borderRadius: '999px',
+              height: '46px',
+              paddingInline: '18px',
+              borderColor: '#ffffff',
+              backgroundColor: 'transparent',
+              color: '#ffffff',
+              fontWeight: 700,
+              boxShadow: 'none',
+            }}
+          >
+            <Space size={10}>
+              <FlagFilled />
+              {copy.short}
+              <DownOutlined style={{ fontSize: '12px' }} />
+            </Space>
+          </Button>
+        </Dropdown>
+
+        {currentUser ? (
+          <>
+            <div style={{ textAlign: 'right', lineHeight: '1.2' }}>
+              <div
+                style={{ color: 'white', fontSize: '16px', fontWeight: '500' }}
+              >
+                {currentUser.fullName}
+              </div>
+              <div style={{ color: '#8c8c8c', fontSize: '13px' }}>
+                {getRoleLabel(currentUser.role, locale)}
+              </div>
+            </div>
+
+            <Button
+              size="large"
+              onClick={handleLogout}
+              ghost
+              style={{ borderRadius: '6px' }}
+            >
+              {copy.logout}
+            </Button>
+          </>
+        ) : (
+          <Button
+            type="primary"
+            size="large"
+            onClick={() => navigate('/login')}
+            style={{
+              padding: '0 40px',
+              fontWeight: 'bold',
+              fontSize: '16px',
+              height: '45px',
+              borderRadius: '25px',
+              backgroundColor: '#fa541c',
+              borderColor: '#fa541c',
+            }}
+          >
+            {copy.login}
+          </Button>
+        )}
+      </Space>
+    </div>
+  );
+};
+
+export default Navbar;
+</file>
+
+<file path="src/features/admin/AdminDashboard.jsx">
+import React from 'react';
+import { Layout, Menu, Typography, Button } from 'antd';
+import {
+  UserOutlined,
+  BookOutlined,
+  LogoutOutlined,
+  TeamOutlined,
+} from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
+import ClassroomManager from './ClassroomManager';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const { Header, Sider, Content } = Layout;
+const { Title } = Typography;
+
+const AdminDashboard = () => {
+  const navigate = useNavigate();
+  const { locale } = useLanguage();
+
+  const copy =
+    locale === 'en'
+      ? {
+          userManagement: 'User Management',
+          courseManagement: 'Course Management',
+          enrollment: 'Enrollment & Scheduling',
+          logout: 'Sign Out',
+          welcome: 'Welcome, Administrator',
+          intro:
+            'Manage classes, lecturers, students, and academic terms from a single dashboard.',
+        }
+      : {
+          userManagement: 'Quản lý người dùng',
+          courseManagement: 'Quản lý khóa học',
+          enrollment: 'Ghi danh và xếp lớp',
+          logout: 'Đăng xuất',
+          welcome: 'Chào mừng Quản trị viên',
+          intro:
+            'Quản lý lớp học, giảng viên, học viên và học kỳ từ một bảng điều khiển tập trung.',
+        };
+
+  const handleLogout = () => {
+    localStorage.removeItem('lms_user');
+    navigate('/login');
+  };
+
+  return (
+    <Layout style={{ minHeight: '100vh' }}>
+      <Sider theme="dark" width={250}>
+        <div style={{ padding: '20px', textAlign: 'center', color: 'white' }}>
+          <Title level={4} style={{ color: 'white', margin: 0 }}>
+            LMS ADMIN
+          </Title>
+        </div>
+        <Menu theme="dark" mode="inline" defaultSelectedKeys={['1']}>
+          <Menu.Item key="1" icon={<UserOutlined />}>
+            {copy.userManagement}
+          </Menu.Item>
+          <Menu.Item key="2" icon={<BookOutlined />}>
+            {copy.courseManagement}
+          </Menu.Item>
+          <Menu.Item key="3" icon={<TeamOutlined />}>
+            {copy.enrollment}
+          </Menu.Item>
+        </Menu>
+      </Sider>
+      <Layout>
+        <Header
+          style={{
+            background: '#fff',
+            padding: '0 20px',
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+          }}
+        >
+          <Button type="primary" danger icon={<LogoutOutlined />} onClick={handleLogout}>
+            {copy.logout}
+          </Button>
+        </Header>
+        <Content
+          style={{
+            margin: '24px',
+            padding: 24,
+            background: '#fff',
+            borderRadius: '8px',
+          }}
+        >
+          <Title level={3}>{copy.welcome}</Title>
+          <p>{copy.intro}</p>
+          <ClassroomManager />
+        </Content>
+      </Layout>
+    </Layout>
+  );
+};
+
+export default AdminDashboard;
+</file>
+
+<file path="src/features/admin/ClassroomManager.jsx">
+import React, { useState, useEffect } from 'react';
+import {
+  Card,
+  Form,
+  Select,
+  Button,
+  message,
+  Input,
+  Row,
+  Col,
+  Divider,
+} from 'antd';
+import { api } from '../../lib/api';
+import { getStoredUser } from '../../lib/auth';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const { Option } = Select;
+
+const ClassroomManager = () => {
+  const [classrooms, setClassrooms] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [students, setStudents] = useState([]);
+  const [teachers, setTeachers] = useState([]);
+  const [semesters, setSemesters] = useState([]);
+
+  const [classForm] = Form.useForm();
+  const [studentForm] = Form.useForm();
+  const [courseClassForm] = Form.useForm();
+  const [semesterForm] = Form.useForm();
+  const [courseForm] = Form.useForm();
+
+  const adminUser = getStoredUser();
+  const { locale } = useLanguage();
+
+  const copy =
+    locale === 'en'
+      ? {
+          fetchError: 'Unable to load admin data',
+          semesterSuccess: 'Semester created successfully!',
+          semesterError: 'Failed to create semester',
+          courseSuccess: 'Course created successfully!',
+          courseError: 'Failed to create course',
+          classSuccess: 'Class created successfully!',
+          classError: 'Failed to create class',
+          studentSuccess: 'Student assigned to class successfully!',
+          studentError: 'Failed to assign student',
+          scheduleSuccess: 'Teaching schedule saved successfully!',
+          scheduleError: 'Failed to save schedule',
+          section1: '1. Initialize academic data',
+          createSemester: 'Create semester',
+          semesterPlaceholder: 'Enter semester name...',
+          createSemesterButton: 'Create semester',
+          createCourse: 'Create a new course',
+          coursePlaceholder: 'Course title...',
+          descriptionPlaceholder: 'Short description...',
+          createCourseButton: 'Create course',
+          createClass: 'Create a homeroom class',
+          classPlaceholder: 'Class name...',
+          createClassButton: 'Create class',
+          section2: '2. Assign students to classes',
+          selectClass: 'Select class',
+          selectClassPlaceholder: '-- Select class --',
+          selectStudent: 'Select student',
+          selectStudentPlaceholder: '-- Select student --',
+          studentCode: 'Student ID / Serial Number',
+          studentCodePlaceholder: 'Example: SV001 or 01...',
+          addToClass: 'Add to class',
+          section3: '3. Schedule course offerings',
+          semester: 'Semester',
+          semesterSelectPlaceholder: '-- Select semester --',
+          classroom: 'Class',
+          classroomSelectPlaceholder: '-- Select class --',
+          course: 'Course',
+          courseSelectPlaceholder: '-- Select course --',
+          teacher: 'Assign lecturer',
+          teacherSelectPlaceholder: '-- Select lecturer --',
+          saveSchedule: 'Save schedule',
+          active: 'Current',
+        }
+      : {
+          fetchError: 'Không thể tải dữ liệu quản trị',
+          semesterSuccess: 'Tạo học kỳ thành công!',
+          semesterError: 'Lỗi tạo học kỳ',
+          courseSuccess: 'Tạo môn học thành công!',
+          courseError: 'Lỗi tạo môn học',
+          classSuccess: 'Tạo lớp mới thành công!',
+          classError: 'Lỗi tạo lớp',
+          studentSuccess: 'Đã phân học viên vào lớp!',
+          studentError: 'Lỗi khi thêm học viên',
+          scheduleSuccess: 'Đã xếp thời khóa biểu thành công!',
+          scheduleError: 'Lỗi xếp lịch!',
+          section1: '1. Khởi tạo cơ sở dữ liệu',
+          createSemester: 'Tạo học kỳ',
+          semesterPlaceholder: 'Nhập tên học kỳ...',
+          createSemesterButton: 'Tạo học kỳ',
+          createCourse: 'Tạo môn học mới',
+          coursePlaceholder: 'Tên môn học...',
+          descriptionPlaceholder: 'Mô tả ngắn gọn...',
+          createCourseButton: 'Tạo môn học',
+          createClass: 'Tạo lớp hành chính',
+          classPlaceholder: 'Tên lớp...',
+          createClassButton: 'Tạo lớp hành chính',
+          section2: '2. Phân lớp cho học viên',
+          selectClass: 'Chọn lớp',
+          selectClassPlaceholder: '-- Chọn lớp --',
+          selectStudent: 'Chọn học viên',
+          selectStudentPlaceholder: '-- Chọn học viên --',
+          studentCode: 'Mã HV / STT',
+          studentCodePlaceholder: 'VD: HV001 hoặc 01...',
+          addToClass: 'Thêm vào lớp',
+          section3: '3. Xếp lịch học phần',
+          semester: 'Học kỳ',
+          semesterSelectPlaceholder: '-- Chọn học kỳ --',
+          classroom: 'Lớp học',
+          classroomSelectPlaceholder: '-- Chọn lớp --',
+          course: 'Môn học',
+          courseSelectPlaceholder: '-- Chọn môn --',
+          teacher: 'Phân công giảng viên',
+          teacherSelectPlaceholder: '-- Chọn giảng viên --',
+          saveSchedule: 'Lưu lịch học',
+          active: 'Hiện tại',
+        };
+
+  const fetchData = async () => {
+    try {
+      const [classData, courseData, semesterData, userData] = await Promise.all([
+        api.get('/api/classrooms'),
+        api.get('/api/courses'),
+        api.get('/api/admin/course-classes/semesters'),
+        api.get(`/api/users/admin/${adminUser.id}`),
+      ]);
+
+      setClassrooms(classData);
+      setCourses(courseData);
+      setSemesters(semesterData);
+      setStudents(
+        userData.filter((user) =>
+          user.role?.name?.toUpperCase().includes('STUDENT'),
+        ),
+      );
+      setTeachers(
+        userData.filter((user) =>
+          user.role?.name?.toUpperCase().includes('TEACHER'),
+        ),
+      );
+    } catch (error) {
+      message.error(copy.fetchError);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const handleCreateSemester = (values) => {
+    api.post('/api/admin/course-classes/semesters/create', {
+      name: values.semesterName,
+      isActive: true,
+    })
+      .then(() => {
+        message.success(copy.semesterSuccess);
+        semesterForm.resetFields();
+        fetchData();
+      })
+      .catch(() => message.error(copy.semesterError));
+  };
+
+  const handleCreateCourse = (values) => {
+    api.post('/api/courses', {
+      title: values.title,
+      description: values.description,
+    })
+      .then(() => {
+        message.success(copy.courseSuccess);
+        courseForm.resetFields();
+        fetchData();
+      })
+      .catch(() => message.error(copy.courseError));
+  };
+
+  const handleCreateClass = (values) => {
+    api.post('/api/classrooms', { name: values.className })
+      .then(() => {
+        message.success(copy.classSuccess);
+        classForm.resetFields();
+        fetchData();
+      })
+      .catch(() => message.error(copy.classError));
+  };
+
+  const handleAddStudent = (values) => {
+    api.post(`/api/classrooms/${values.classroomId}/add-student`, undefined, {
+      params: {
+        studentId: values.studentId,
+        studentCode: values.studentCode,
+      },
+    })
+      .then(() => {
+        message.success(copy.studentSuccess);
+        studentForm.resetFields(['studentId', 'studentCode']);
+        fetchData();
+      })
+      .catch(() => message.error(copy.studentError));
+  };
+
+  const handleAssignCourseClass = (values) => {
+    api.post('/api/admin/course-classes/assign', undefined, {
+      params: {
+        courseId: values.courseId,
+        classroomId: values.classroomId,
+        teacherId: values.teacherId,
+        semesterId: values.semesterId,
+      },
+    })
+      .then(() => {
+        message.success(copy.scheduleSuccess);
+        courseClassForm.resetFields(['courseId', 'teacherId']);
+        fetchData();
+      })
+      .catch(() => message.error(copy.scheduleError));
+  };
+
+  return (
+    <div style={{ marginTop: 20 }}>
+      <Row gutter={24}>
+        <Col span={8}>
+          <Card
+            title={copy.section1}
+            style={{ height: '100%', borderColor: '#1890ff', overflowY: 'auto' }}
+          >
+            <Form form={semesterForm} layout="vertical" onFinish={handleCreateSemester}>
+              <Form.Item
+                name="semesterName"
+                label={copy.createSemester}
+                rules={[{ required: true }]}
+              >
+                <Input placeholder={copy.semesterPlaceholder} />
+              </Form.Item>
+              <Button type="primary" htmlType="submit" ghost block>
+                {copy.createSemesterButton}
+              </Button>
+            </Form>
+
+            <Divider style={{ margin: '15px 0' }} />
+
+            <Form form={courseForm} layout="vertical" onFinish={handleCreateCourse}>
+              <Form.Item
+                name="title"
+                label={copy.createCourse}
+                rules={[{ required: true }]}
+              >
+                <Input placeholder={copy.coursePlaceholder} />
+              </Form.Item>
+              <Form.Item name="description" style={{ marginBottom: '10px' }}>
+                <Input.TextArea rows={2} placeholder={copy.descriptionPlaceholder} />
+              </Form.Item>
+              <Button
+                type="primary"
+                htmlType="submit"
+                style={{ backgroundColor: '#722ed1' }}
+                block
+              >
+                {copy.createCourseButton}
+              </Button>
+            </Form>
+
+            <Divider style={{ margin: '15px 0' }} />
+
+            <Form form={classForm} layout="vertical" onFinish={handleCreateClass}>
+              <Form.Item
+                name="className"
+                label={copy.createClass}
+                rules={[{ required: true }]}
+              >
+                <Input placeholder={copy.classPlaceholder} />
+              </Form.Item>
+              <Button type="primary" htmlType="submit" block>
+                {copy.createClassButton}
+              </Button>
+            </Form>
+          </Card>
+        </Col>
+
+        <Col span={8}>
+          <Card title={copy.section2} style={{ height: '100%' }}>
+            <Form form={studentForm} layout="vertical" onFinish={handleAddStudent}>
+              <Form.Item name="classroomId" label={copy.selectClass} rules={[{ required: true }]}>
+                <Select placeholder={copy.selectClassPlaceholder}>
+                  {classrooms.map((classroom) => (
+                    <Option key={classroom.id} value={classroom.id}>
+                      {classroom.name}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+              <Form.Item name="studentId" label={copy.selectStudent} rules={[{ required: true }]}>
+                <Select
+                  placeholder={copy.selectStudentPlaceholder}
+                  showSearch
+                  optionFilterProp="children"
+                >
+                  {students.map((student) => (
+                    <Option key={student.id} value={student.id}>
+                      {student.fullName} ({student.email})
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+              <Form.Item name="studentCode" label={copy.studentCode} rules={[{ required: true }]}>
+                <Input placeholder={copy.studentCodePlaceholder} />
+              </Form.Item>
+              <Button
+                type="primary"
+                htmlType="submit"
+                style={{ backgroundColor: '#52c41a' }}
+                block
+              >
+                {copy.addToClass}
+              </Button>
+            </Form>
+          </Card>
+        </Col>
+
+        <Col span={8}>
+          <Card title={copy.section3} style={{ height: '100%' }}>
+            <Form form={courseClassForm} layout="vertical" onFinish={handleAssignCourseClass}>
+              <Form.Item name="semesterId" label={copy.semester} rules={[{ required: true }]}>
+                <Select placeholder={copy.semesterSelectPlaceholder}>
+                  {semesters.map((semester) => (
+                    <Option key={semester.id} value={semester.id}>
+                      {semester.name} {semester.isActive ? `(${copy.active})` : ''}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+              <Form.Item name="classroomId" label={copy.classroom} rules={[{ required: true }]}>
+                <Select placeholder={copy.classroomSelectPlaceholder}>
+                  {classrooms.map((classroom) => (
+                    <Option key={classroom.id} value={classroom.id}>
+                      {classroom.name}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+              <Form.Item name="courseId" label={copy.course} rules={[{ required: true }]}>
+                <Select placeholder={copy.courseSelectPlaceholder}>
+                  {courses.map((course) => (
+                    <Option key={course.id} value={course.id}>
+                      {course.title}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+              <Form.Item name="teacherId" label={copy.teacher} rules={[{ required: true }]}>
+                <Select placeholder={copy.teacherSelectPlaceholder}>
+                  {teachers.map((teacher) => (
+                    <Option key={teacher.id} value={teacher.id}>
+                      {teacher.fullName}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+              <Button
+                type="primary"
+                htmlType="submit"
+                style={{ backgroundColor: '#faad14' }}
+                block
+              >
+                {copy.saveSchedule}
+              </Button>
+            </Form>
+          </Card>
+        </Col>
+      </Row>
+    </div>
+  );
+};
+
+export default ClassroomManager;
+</file>
+
+<file path="src/features/admin/EnrollmentManager.jsx">
+import React, { useState, useEffect } from 'react';
+import { Card, Form, Select, Button, message, Typography } from 'antd';
+import axios from 'axios';
+
+const { Title } = Typography;
+const { Option } = Select;
+
+const EnrollmentManager = () => {
+  const [courses, setCourses] = useState([]);
+  const [students, setStudents] = useState([]);
+  const [form] = Form.useForm();
+
+  // Load danh sách Lớp và Học viên khi mở trang
+  useEffect(() => {
+    const userString = localStorage.getItem('lms_user');
+    const currentUser = userString ? JSON.parse(userString) : null;
+
+    // Lấy khóa học
+    axios.get('http://localhost:8080/api/courses')
+      .then(res => setCourses(res.data))
+      .catch(() => message.error("Lỗi tải danh sách khóa học"));
+
+    // SỬA DÒNG NÀY: Truyền ID của Admin vào URL
+    if (currentUser) {
+        axios.get(`http://localhost:8080/api/users/admin/${currentUser.id}`)
+          .then(res => {
+            const onlyStudents = res.data.filter(u => u.role && u.role.name === 'ROLE_STUDENT');
+            setStudents(onlyStudents);
+          })
+          .catch(() => message.error("Lỗi tải danh sách người dùng"));
+    }
+  }, []);
+
+  const handleEnroll = (values) => {
+    // Gọi API ghi danh
+    axios.post(`http://localhost:8080/api/admin/enrollments/add?studentId=${values.studentId}&courseId=${values.courseId}`)
+      .then(res => {
+        message.success(res.data || "Ghi danh thành công!");
+        form.resetFields(['studentId']); // Clear ô chọn học viên để chọn người tiếp theo
+      })
+      .catch(err => {
+        message.error(err.response?.data || "Lỗi ghi danh!");
+      });
+  };
+
+  return (
+    <Card style={{ marginTop: 20 }}>
+      <Title level={4}>Xếp lớp cho Học viên</Title>
+      <Form form={form} layout="vertical" onFinish={handleEnroll} style={{ maxWidth: 500 }}>
+        
+        <Form.Item name="courseId" label="Chọn Lớp học" rules={[{ required: true, message: 'Vui lòng chọn lớp!' }]}>
+          <Select placeholder="-- Chọn lớp học --" showSearch optionFilterProp="children">
+            {courses.map(course => (
+              <Option key={course.id} value={course.id}>{course.title} (GV: {course.teacher?.fullName})</Option>
+            ))}
+          </Select>
+        </Form.Item>
+
+        <Form.Item name="studentId" label="Chọn Học viên" rules={[{ required: true, message: 'Vui lòng chọn học viên!' }]}>
+          <Select placeholder="-- Chọn học viên --" showSearch optionFilterProp="children">
+            {students.map(student => (
+              <Option key={student.id} value={student.id}>{student.fullName} - {student.email}</Option>
+            ))}
+          </Select>
+        </Form.Item>
+
+        <Button type="primary" htmlType="submit">Ghi danh vào lớp</Button>
+      </Form>
+    </Card>
+  );
+};
+
+export default EnrollmentManager;
+</file>
+
+<file path="src/features/auth/Login.jsx">
+import React from 'react';
+import { Form, Input, Button, Checkbox, Card, Typography, message } from 'antd';
+import { UserOutlined, LockOutlined } from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../lib/api';
+import { setStoredUser } from '../../lib/auth';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const { Title } = Typography;
+
+const Login = () => {
+  const navigate = useNavigate();
+  const { locale } = useLanguage();
+
+  const copy =
+    locale === 'en'
+      ? {
+          title: 'LMS Platform',
+          subtitle: 'Please sign in to continue',
+          identifierPlaceholder: 'Student / lecturer email',
+          passwordPlaceholder: 'Password',
+          remember: 'Remember me',
+          submit: 'Sign In',
+          successPrefix: 'Signed in successfully! Welcome',
+          invalidCredential: 'Incorrect email or password',
+          networkError: 'Cannot connect to the server.',
+          emailRequired: 'Please enter your email.',
+          emailInvalid: 'Invalid email format.',
+          passwordRequired: 'Please enter your password.',
+        }
+      : {
+          title: 'Hệ thống LMS',
+          subtitle: 'Vui lòng đăng nhập để tiếp tục',
+          identifierPlaceholder: 'Email học viên / giảng viên',
+          passwordPlaceholder: 'Mật khẩu',
+          remember: 'Ghi nhớ đăng nhập',
+          submit: 'Đăng nhập',
+          successPrefix: 'Đăng nhập thành công! Chào mừng',
+          invalidCredential: 'Sai email hoặc mật khẩu',
+          networkError: 'Không thể kết nối đến máy chủ.',
+          emailRequired: 'Vui lòng nhập email.',
+          emailInvalid: 'Email không hợp lệ.',
+          passwordRequired: 'Vui lòng nhập mật khẩu.',
+        };
+
+  const onFinish = async (values) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/users/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: values.email,
+          password: values.password,
+        }),
+      });
+
+      if (!response.ok) {
+        message.error(copy.invalidCredential);
+        return;
+      }
+
+      const userData = await response.json();
+      setStoredUser(userData);
+      message.success(`${copy.successPrefix} ${userData.fullName}.`);
+      navigate('/courses');
+    } catch (error) {
+      message.error(copy.networkError);
+    }
+  };
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        minHeight: '80vh',
+        backgroundColor: '#f0f2f5',
+      }}
+    >
+      <Card
+        style={{
+          width: 400,
+          boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+          borderRadius: '10px',
+        }}
+      >
+        <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+          <Title level={2}>{copy.title}</Title>
+          <p>{copy.subtitle}</p>
+        </div>
+
+        <Form
+          name="login_form"
+          initialValues={{ remember: true }}
+          onFinish={onFinish}
+          layout="vertical"
+        >
+          <Form.Item
+            name="email"
+            rules={[
+              { required: true, message: copy.emailRequired },
+              { type: 'email', message: copy.emailInvalid },
+            ]}
+          >
+            <Input
+              prefix={<UserOutlined />}
+              placeholder={copy.identifierPlaceholder}
+              size="large"
+            />
+          </Form.Item>
+
+          <Form.Item
+            name="password"
+            rules={[{ required: true, message: copy.passwordRequired }]}
+          >
+            <Input.Password
+              prefix={<LockOutlined />}
+              placeholder={copy.passwordPlaceholder}
+              size="large"
+            />
+          </Form.Item>
+
+          <Form.Item>
+            <Form.Item name="remember" valuePropName="checked" noStyle>
+              <Checkbox>{copy.remember}</Checkbox>
+            </Form.Item>
+          </Form.Item>
+
+          <Form.Item>
+            <Button
+              type="primary"
+              htmlType="submit"
+              size="large"
+              block
+              style={{ borderRadius: '5px' }}
+            >
+              {copy.submit}
+            </Button>
+          </Form.Item>
+        </Form>
+      </Card>
+    </div>
+  );
+};
+
+export default Login;
+</file>
+
+<file path="src/features/auth/Register.jsx">
+import React from 'react';
+import { Form, Input, Button, Card, Typography, message } from 'antd';
+import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
+import { api } from '../../lib/api';
+
+const { Title } = Typography;
+
+const Register = () => {
+  const onFinish = async (values) => {
+    try {
+      await api.post('/api/users/register', {
+        fullName: values.fullName,
+        email: values.email,
+        password: values.password,
+      });
+
+      message.success('Tai khoan da duoc tao thanh cong');
+    } catch (error) {
+      message.error(error.message || 'Khong the ket noi den backend');
+    }
+  };
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        minHeight: '80vh',
+        backgroundColor: '#f0f2f5',
+      }}
+    >
+      <Card
+        style={{
+          width: 400,
+          boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+          borderRadius: '10px',
+        }}
+      >
+        <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+          <Title level={2}>Dang ky tai khoan</Title>
+        </div>
+
+        <Form name="register_form" onFinish={onFinish} layout="vertical">
+          <Form.Item
+            name="fullName"
+            rules={[{ required: true, message: 'Vui long nhap ho va ten!' }]}
+          >
+            <Input prefix={<UserOutlined />} placeholder="Ho va ten" size="large" />
+          </Form.Item>
+
+          <Form.Item
+            name="email"
+            rules={[
+              { required: true, message: 'Vui long nhap email!' },
+              { type: 'email', message: 'Email khong hop le!' },
+            ]}
+          >
+            <Input prefix={<MailOutlined />} placeholder="Email" size="large" />
+          </Form.Item>
+
+          <Form.Item
+            name="password"
+            rules={[
+              { required: true, message: 'Vui long nhap mat khau!' },
+              { min: 6, message: 'Mat khau phai tu 6 ky tu!' },
+            ]}
+          >
+            <Input.Password
+              prefix={<LockOutlined />}
+              placeholder="Mat khau"
+              size="large"
+            />
+          </Form.Item>
+
+          <Form.Item>
+            <Button type="primary" htmlType="submit" size="large" block>
+              Tao tai khoan
+            </Button>
+          </Form.Item>
+        </Form>
+      </Card>
+    </div>
+  );
+};
+
+export default Register;
+</file>
+
+<file path="src/features/courses/CourseDetail.jsx">
+import React, { useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import {
+  Layout,
+  Menu,
+  Typography,
+  Card,
+  Empty,
+  Spin,
+  Divider,
+  message,
+  Button,
+  List,
+  Tabs,
+  Modal,
+  Form,
+  Input,
+  InputNumber,
+  Upload,
+  Popconfirm,
+  Select,
+  Switch,
+} from 'antd';
+import {
+  PlayCircleOutlined,
+  FileTextOutlined,
+  PlusOutlined,
+  UploadOutlined,
+  DeleteOutlined,
+  EditOutlined,
+} from '@ant-design/icons';
+import { api } from '../../lib/api';
+import { getStoredUser, isAdmin, isTeacher } from '../../lib/auth';
+import GradeBoard from './GradeBoard';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const { Content, Sider } = Layout;
+const { Title, Text, Paragraph } = Typography;
+
+const CourseDetail = () => {
+  const { courseId } = useParams();
+  const navigate = useNavigate();
+  const user = getStoredUser();
+  const { locale } = useLanguage();
+
+  const copy =
+    locale === 'en'
+      ? {
+          fetchError: 'Unable to load course information',
+          chapterUpdated: 'Chapter updated successfully',
+          chapterCreated: 'Chapter created successfully',
+          chapterSaveError: 'Failed to save chapter',
+          lessonUpdated: 'Lesson updated successfully',
+          lessonCreated: 'Lesson created successfully',
+          lessonSaveError: 'Failed to save lesson',
+          courseUpdated: 'Course information updated successfully',
+          courseUpdateError: 'Failed to update course information',
+          lessonDeleted: 'Lesson deleted',
+          lessonDeleteError: 'Failed to delete lesson',
+          chapterDeleted: 'Chapter deleted',
+          chapterDeleteError: 'Failed to delete chapter',
+          draftMode: 'Moved back to draft',
+          publishSuccess: 'Course published successfully',
+          statusUpdateError: 'Failed to update course status',
+          courseNotFound: 'Course not found',
+          courseContent: 'Course content',
+          folderLabel: 'Folder',
+          addLesson: 'Add lesson',
+          addChapter: 'Add new chapter',
+          tabContent: 'Lesson Content',
+          tabSettings: 'Settings & Publish',
+          tabGrades: 'Grades',
+          noLessonSelected: 'No lesson available yet. Please select or create one.',
+          noVideo: 'This lesson does not have a video',
+          notesTitle: 'Lesson notes',
+          notesEmpty: 'No lesson notes have been added yet.',
+          resourceTitle: 'Attached resources',
+          courseStatusTitle: 'Course status',
+          published: 'Published',
+          draft: 'Draft',
+          unpublish: 'Unpublish',
+          publishNow: 'Publish now',
+          updateCourseTitle: 'Update course information',
+          courseName: 'Course title',
+          description: 'Description',
+          credits: 'Credits',
+          courseType: 'Course type',
+          publicLabel: 'Shared course',
+          privateLabel: 'Private course',
+          assignClassrooms: 'Assign classes',
+          assignClassroomsPlaceholder: 'Select one or more classes...',
+          saveChanges: 'Save changes',
+          editChapter: 'Edit chapter title',
+          createChapter: 'Create a new chapter',
+          chapterName: 'Chapter title',
+          chapterRequired: 'Please enter the chapter title.',
+          chapterPlaceholder: 'Example: Chapter 1...',
+          cancel: 'Cancel',
+          update: 'Update',
+          saveChapter: 'Save chapter',
+          editLesson: 'Edit lesson',
+          createLesson: 'Add a new lesson',
+          lessonName: 'Lesson title',
+          lessonRequired: 'Please enter the lesson title.',
+          lessonPlaceholder: 'Example: Lesson 1.1...',
+          videoLabel: 'Video link (YouTube)',
+          videoPlaceholder: 'Example: https://www.youtube.com/watch?v=xxxxx',
+          noteLabel: 'Lesson notes',
+          notePlaceholder: 'Enter important notes...',
+          attachResource: 'Attach a new resource',
+          pickFile: 'Choose a file from your device',
+          updateLesson: 'Update lesson',
+          saveLesson: 'Save lesson',
+          deleteChapterConfirm: 'Delete this entire chapter?',
+          deleteLessonConfirm: 'Delete this lesson?',
+          noClassrooms: 'No course classes found',
+        }
+      : {
+          fetchError: 'Không thể tải thông tin khóa học',
+          chapterUpdated: 'Cập nhật chương thành công',
+          chapterCreated: 'Thêm chương thành công',
+          chapterSaveError: 'Lỗi khi lưu chương',
+          lessonUpdated: 'Cập nhật bài học thành công',
+          lessonCreated: 'Thêm bài học thành công',
+          lessonSaveError: 'Lỗi khi lưu bài học',
+          courseUpdated: 'Cập nhật thông tin môn học thành công',
+          courseUpdateError: 'Lỗi khi cập nhật môn học',
+          lessonDeleted: 'Đã xóa bài học',
+          lessonDeleteError: 'Lỗi khi xóa bài học',
+          chapterDeleted: 'Đã xóa chương',
+          chapterDeleteError: 'Lỗi khi xóa chương',
+          draftMode: 'Đã đưa về bản nháp',
+          publishSuccess: 'Xuất bản thành công',
+          statusUpdateError: 'Lỗi cập nhật trạng thái',
+          courseNotFound: 'Không tìm thấy khóa học',
+          courseContent: 'Nội dung bài giảng',
+          folderLabel: 'Thư mục',
+          addLesson: 'Thêm bài học',
+          addChapter: 'Thêm chương mới',
+          tabContent: 'Nội dung bài học',
+          tabSettings: 'Cài đặt & Xuất bản',
+          tabGrades: 'Bảng điểm',
+          noLessonSelected: 'Chưa có bài học nào. Hãy chọn hoặc tạo bài học mới.',
+          noVideo: 'Bài học này không có video',
+          notesTitle: 'Ghi chú bài học',
+          notesEmpty: 'Chưa có nội dung ghi chú cho bài học này.',
+          resourceTitle: 'Tài liệu đính kèm',
+          courseStatusTitle: 'Trạng thái khóa học',
+          published: 'Đã xuất bản',
+          draft: 'Đang soạn thảo',
+          unpublish: 'Hủy xuất bản',
+          publishNow: 'Xuất bản ngay',
+          updateCourseTitle: 'Cập nhật thông tin môn học',
+          courseName: 'Tên môn học',
+          description: 'Mô tả',
+          credits: 'Số tín chỉ',
+          courseType: 'Loại bài giảng',
+          publicLabel: 'Khóa học chung',
+          privateLabel: 'Khóa học riêng',
+          assignClassrooms: 'Gán lớp học',
+          assignClassroomsPlaceholder: 'Chọn một hoặc nhiều lớp...',
+          saveChanges: 'Lưu thay đổi',
+          editChapter: 'Sửa tên chương',
+          createChapter: 'Tạo chương mới',
+          chapterName: 'Tên chương',
+          chapterRequired: 'Vui lòng nhập tên chương!',
+          chapterPlaceholder: 'VD: Chương 1...',
+          cancel: 'Hủy',
+          update: 'Cập nhật',
+          saveChapter: 'Lưu chương',
+          editLesson: 'Sửa bài học',
+          createLesson: 'Thêm bài học mới',
+          lessonName: 'Tên bài học',
+          lessonRequired: 'Vui lòng nhập tên bài học!',
+          lessonPlaceholder: 'VD: Bài 1.1...',
+          videoLabel: 'Link video (YouTube)',
+          videoPlaceholder: 'VD: https://www.youtube.com/watch?v=xxxxx',
+          noteLabel: 'Ghi chú bài học',
+          notePlaceholder: 'Nhập các lưu ý quan trọng...',
+          attachResource: 'Đính kèm tài liệu mới',
+          pickFile: 'Chọn file từ máy tính',
+          updateLesson: 'Cập nhật bài học',
+          saveLesson: 'Lưu bài học',
+          deleteChapterConfirm: 'Xóa toàn bộ chương này?',
+          deleteLessonConfirm: 'Xóa bài học này?',
+          noClassrooms: 'Không có lớp học nào',
+        };
+
+  const [course, setCourse] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [currentLesson, setCurrentLesson] = useState(null);
+  const [isChapterModalVisible, setIsChapterModalVisible] = useState(false);
+  const [isLessonModalVisible, setIsLessonModalVisible] = useState(false);
+  const [editingChapter, setEditingChapter] = useState(null);
+  const [editingLesson, setEditingLesson] = useState(null);
+  const [activeChapterId, setActiveChapterId] = useState(null);
+  const [submitLoading, setSubmitLoading] = useState(false);
+  const [fileList, setFileList] = useState([]);
+  const [classroomList, setClassroomList] = useState([]);
+
+  const [chapterForm] = Form.useForm();
+  const [lessonForm] = Form.useForm();
+  const [courseForm] = Form.useForm();
+
+  const canEditCourse =
+    isAdmin(user) || (isTeacher(user) && course && course.public === false);
+
+  useEffect(() => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+
+    fetchCourseData();
+    fetchClassrooms();
+  }, [courseId]);
+
+  const fetchClassrooms = async () => {
+    try {
+      const data = await api.get('/api/classrooms');
+      setClassroomList(data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const fetchCourseData = async () => {
+    setLoading(true);
+
+    try {
+      const data = await api.get(`/api/courses/${courseId}`);
+      setCourse(data);
+      courseForm.setFieldsValue({
+        ...data,
+        classroomIds: data.classrooms?.map((classroom) => classroom.id) || [],
+      });
+
+      if (!currentLesson && data.chapters?.[0]?.lessons?.[0]) {
+        setCurrentLesson(data.chapters[0].lessons[0]);
+      } else if (currentLesson) {
+        const updatedLesson = data.chapters
+          ?.flatMap((chapter) => chapter.lessons || [])
+          .find((lesson) => lesson.id === currentLesson.id);
+
+        setCurrentLesson(updatedLesson || null);
+      }
+    } catch (error) {
+      message.error(copy.fetchError);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const closeChapterModal = () => {
+    setIsChapterModalVisible(false);
+    setEditingChapter(null);
+    chapterForm.resetFields();
+  };
+
+  const closeLessonModal = () => {
+    setIsLessonModalVisible(false);
+    setEditingLesson(null);
+    lessonForm.resetFields();
+    setFileList([]);
+  };
+
+  const handleSaveChapter = async (values) => {
+    setSubmitLoading(true);
+
+    try {
+      if (editingChapter) {
+        await api.put(`/api/chapters/${editingChapter.id}`, values);
+        message.success(copy.chapterUpdated);
+      } else {
+        await api.post(`/api/chapters/course/${courseId}`, values);
+        message.success(copy.chapterCreated);
+      }
+
+      closeChapterModal();
+      fetchCourseData();
+    } catch (error) {
+      message.error(copy.chapterSaveError);
+    } finally {
+      setSubmitLoading(false);
+    }
+  };
+
+  const handleSaveLesson = async (values) => {
+    setSubmitLoading(true);
+
+    try {
+      const lessonPayload = {
+        title: values.title,
+        videoUrl: values.videoUrl,
+        content: values.content,
+      };
+
+      const savedLesson = editingLesson
+        ? await api.put(`/api/lessons/${editingLesson.id}`, lessonPayload)
+        : await api.post(
+            `/api/lessons/chapter/${activeChapterId}`,
+            lessonPayload,
+          );
+
+      if (fileList.length > 0) {
+        const fileToUpload = fileList[0].originFileObj || fileList[0];
+        const formData = new FormData();
+        formData.append('file', fileToUpload);
+
+        const uploadedUrl = await api.upload('/api/files/upload', formData);
+        await api.post(`/api/resources/lesson/${savedLesson.id}`, {
+          title: fileToUpload.name,
+          url: uploadedUrl,
+        });
+      }
+
+      message.success(
+        editingLesson ? copy.lessonUpdated : copy.lessonCreated,
+      );
+      closeLessonModal();
+      fetchCourseData();
+    } catch (error) {
+      message.error(copy.lessonSaveError);
+    } finally {
+      setSubmitLoading(false);
+    }
+  };
+
+  const handleUpdateCourseInfo = async (values) => {
+    try {
+      await api.put(`/api/courses/${courseId}`, {
+        ...values,
+        classrooms: values.classroomIds?.map((id) => ({ id })) || [],
+      });
+
+      message.success(copy.courseUpdated);
+      fetchCourseData();
+    } catch (error) {
+      message.error(copy.courseUpdateError);
+    }
+  };
+
+  const handleDeleteLesson = async (lessonId) => {
+    try {
+      await api.delete(`/api/lessons/${lessonId}`);
+      if (currentLesson?.id === lessonId) {
+        setCurrentLesson(null);
+      }
+      message.success(copy.lessonDeleted);
+      fetchCourseData();
+    } catch (error) {
+      message.error(copy.lessonDeleteError);
+    }
+  };
+
+  const handleDeleteChapter = async (chapterId) => {
+    try {
+      await api.delete(`/api/chapters/${chapterId}`);
+      message.success(copy.chapterDeleted);
+      fetchCourseData();
+    } catch (error) {
+      message.error(copy.chapterDeleteError);
+    }
+  };
+
+  const togglePublished = async () => {
+    try {
+      await api.put(`/api/courses/${course.id}/settings`, {
+        ...course,
+        published: !course.published,
+      });
+
+      message.success(course.published ? copy.draftMode : copy.publishSuccess);
+      fetchCourseData();
+    } catch (error) {
+      message.error(copy.statusUpdateError);
+    }
+  };
+
+  const openEditChapter = (chapter, event) => {
+    event.stopPropagation();
+    setEditingChapter(chapter);
+    chapterForm.setFieldsValue({ title: chapter.title });
+    setIsChapterModalVisible(true);
+  };
+
+  const openEditLesson = (lesson, event) => {
+    event.stopPropagation();
+    setEditingLesson(lesson);
+    lessonForm.setFieldsValue({
+      title: lesson.title,
+      videoUrl: lesson.videoUrl,
+      content: lesson.content,
+    });
+    setIsLessonModalVisible(true);
+  };
+
+  const getEmbedUrl = (url) => {
+    if (!url) {
+      return '';
+    }
+
+    if (url.includes('watch?v=')) {
+      return url.replace('watch?v=', 'embed/').split('&')[0];
+    }
+
+    if (url.includes('youtu.be/')) {
+      return url.replace('youtu.be/', 'youtube.com/embed/');
+    }
+
+    return url;
+  };
+
+  if (loading) {
+    return (
+      <Spin
+        size="large"
+        style={{ display: 'block', margin: '100px auto', textAlign: 'center' }}
+      />
+    );
+  }
+
+  if (!course) {
+    return <Empty description={copy.courseNotFound} style={{ marginTop: '100px' }} />;
+  }
+
+  return (
+    <Layout style={{ minHeight: 'calc(100vh - 80px)', background: '#fff' }}>
+      <Sider
+        width={350}
+        theme="light"
+        style={{ borderRight: '1px solid #f0f0f0', overflowY: 'auto' }}
+      >
+        <div
+          style={{
+            padding: '20px',
+            borderBottom: '1px solid #f0f0f0',
+            backgroundColor: '#fafafa',
+          }}
+        >
+          <Title level={4} style={{ margin: 0, color: '#002140' }}>
+            {course.title}
+          </Title>
+          <Text type="secondary">{copy.courseContent}</Text>
+        </div>
+
+        <Menu
+          mode="inline"
+          defaultOpenKeys={course.chapters?.map((chapter) => `ch-${chapter.id}`)}
+          selectedKeys={[currentLesson?.id?.toString()]}
+          style={{ borderRight: 'none' }}
+        >
+          {course.chapters?.map((chapter) => (
+            <Menu.SubMenu
+              key={`ch-${chapter.id}`}
+              title={
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    width: '100%',
+                    paddingRight: '20px',
+                  }}
+                >
+                  <Text strong>{copy.folderLabel} {chapter.title}</Text>
+                  {canEditCourse && (
+                    <div>
+                      <Button
+                        type="text"
+                        icon={<EditOutlined style={{ color: '#1890ff' }} />}
+                        size="small"
+                        onClick={(event) => openEditChapter(chapter, event)}
+                      />
+                      <Popconfirm
+                        title={copy.deleteChapterConfirm}
+                        onConfirm={(event) => {
+                          event.stopPropagation();
+                          handleDeleteChapter(chapter.id);
+                        }}
+                      >
+                        <Button
+                          type="text"
+                          danger
+                          icon={<DeleteOutlined />}
+                          size="small"
+                          onClick={(event) => event.stopPropagation()}
+                        />
+                      </Popconfirm>
+                    </div>
+                  )}
+                </div>
+              }
+            >
+              {chapter.lessons?.map((lesson) => (
+                <Menu.Item
+                  key={lesson.id}
+                  onClick={() => setCurrentLesson(lesson)}
+                  style={{ paddingRight: '10px' }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <span>
+                      <PlayCircleOutlined /> {lesson.title}
+                    </span>
+                    {canEditCourse && (
+                      <div>
+                        <Button
+                          type="text"
+                          icon={<EditOutlined style={{ color: '#1890ff' }} />}
+                          size="small"
+                          onClick={(event) => openEditLesson(lesson, event)}
+                        />
+                        <Popconfirm
+                          title={copy.deleteLessonConfirm}
+                          onConfirm={(event) => {
+                            event.stopPropagation();
+                            handleDeleteLesson(lesson.id);
+                          }}
+                        >
+                          <Button
+                            type="text"
+                            danger
+                            icon={<DeleteOutlined />}
+                            size="small"
+                            onClick={(event) => event.stopPropagation()}
+                          />
+                        </Popconfirm>
+                      </div>
+                    )}
+                  </div>
+                </Menu.Item>
+              ))}
+
+              {canEditCourse && (
+                <Menu.Item key={`add-lesson-${chapter.id}`} disabled>
+                  <Button
+                    type="dashed"
+                    size="small"
+                    icon={<PlusOutlined />}
+                    onClick={() => {
+                      setActiveChapterId(chapter.id);
+                      setEditingLesson(null);
+                      lessonForm.resetFields();
+                      setIsLessonModalVisible(true);
+                    }}
+                    style={{ width: '100%' }}
+                  >
+                    {copy.addLesson}
+                  </Button>
+                </Menu.Item>
+              )}
+            </Menu.SubMenu>
+          ))}
+        </Menu>
+
+        {canEditCourse && (
+          <div style={{ padding: '16px' }}>
+            <Button
+              type="primary"
+              ghost
+              block
+              icon={<PlusOutlined />}
+              onClick={() => {
+                setEditingChapter(null);
+                chapterForm.resetFields();
+                setIsChapterModalVisible(true);
+              }}
+            >
+              {copy.addChapter}
+            </Button>
+          </div>
+        )}
+      </Sider>
+
+      <Content
+        style={{
+          padding: '30px',
+          backgroundColor: '#f5f7fa',
+          overflowY: 'auto',
+        }}
+      >
+        <Tabs
+          defaultActiveKey="1"
+          items={[
+            {
+              key: '1',
+              label: copy.tabContent,
+              children: currentLesson ? (
+                <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+                  <Card
+                    bordered={false}
+                    style={{
+                      borderRadius: '12px',
+                      boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                    }}
+                  >
+                    <Title level={3} style={{ marginTop: 0 }}>
+                      {currentLesson.title}
+                    </Title>
+
+                    <div
+                      style={{
+                        position: 'relative',
+                        paddingTop: '56.25%',
+                        marginBottom: '24px',
+                        backgroundColor: '#000',
+                        borderRadius: '8px',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      {currentLesson.videoUrl ? (
+                        <iframe
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: '100%',
+                          }}
+                          src={getEmbedUrl(currentLesson.videoUrl)}
+                          title={currentLesson.title}
+                          frameBorder="0"
+                          allowFullScreen
+                        />
+                      ) : (
+                        <div
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexDirection: 'column',
+                            color: '#fff',
+                          }}
+                        >
+                          <FileTextOutlined
+                            style={{
+                              fontSize: '48px',
+                              opacity: 0.5,
+                              marginBottom: '16px',
+                            }}
+                          />
+                          <Text style={{ color: '#fff', fontSize: '16px' }}>
+                            {copy.noVideo}
+                          </Text>
+                        </div>
+                      )}
+                    </div>
+
+                    <Divider />
+
+                    <Title level={5}>{copy.notesTitle}</Title>
+                    <Paragraph
+                      style={{
+                        fontSize: '16px',
+                        whiteSpace: 'pre-wrap',
+                        color: '#595959',
+                      }}
+                    >
+                      {currentLesson.content ||
+                        copy.notesEmpty}
+                    </Paragraph>
+
+                    {currentLesson.resources?.length > 0 && (
+                      <div
+                        style={{
+                          marginTop: '30px',
+                          backgroundColor: '#e6f7ff',
+                          padding: '20px',
+                          borderRadius: '8px',
+                          border: '1px solid #91d5ff',
+                        }}
+                      >
+                        <Title
+                          level={5}
+                          style={{ marginTop: 0, marginBottom: '16px', color: '#0050b3' }}
+                        >
+                          {copy.resourceTitle}
+                        </Title>
+                        <List
+                          itemLayout="horizontal"
+                          dataSource={currentLesson.resources}
+                          renderItem={(item) => (
+                            <List.Item>
+                              <List.Item.Meta
+                                avatar={
+                                  <FileTextOutlined
+                                    style={{ fontSize: '28px', color: '#1890ff' }}
+                                  />
+                                }
+                                title={
+                                  <a
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    style={{ fontSize: '16px', color: '#1890ff' }}
+                                  >
+                                    {item.title}
+                                  </a>
+                                }
+                              />
+                            </List.Item>
+                          )}
+                        />
+                      </div>
+                    )}
+                  </Card>
+                </div>
+              ) : (
+                <Empty
+                  description={copy.noLessonSelected}
+                  style={{ marginTop: '100px' }}
+                />
+              ),
+            },
+            canEditCourse
+              ? {
+                  key: '2',
+                  label: copy.tabSettings,
+                  children: (
+                    <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+                      <Card
+                        bordered={false}
+                        style={{
+                          borderRadius: '12px',
+                          marginBottom: '20px',
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                        }}
+                      >
+                        <div
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                          }}
+                        >
+                          <div>
+                            <Title level={4} style={{ margin: 0 }}>
+                              {copy.courseStatusTitle}
+                            </Title>
+                            <Text
+                              type={course.published ? 'success' : 'warning'}
+                              strong
+                            >
+                              {course.published
+                                ? copy.published
+                                : copy.draft}
+                            </Text>
+                          </div>
+                          <Button
+                            type={course.published ? 'default' : 'primary'}
+                            size="large"
+                            onClick={togglePublished}
+                          >
+                            {course.published ? copy.unpublish : copy.publishNow}
+                          </Button>
+                        </div>
+                      </Card>
+
+                      <Card
+                        title={copy.updateCourseTitle}
+                        style={{
+                          borderRadius: '12px',
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                        }}
+                      >
+                        <Form
+                          form={courseForm}
+                          layout="vertical"
+                          onFinish={handleUpdateCourseInfo}
+                        >
+                          <Form.Item
+                            label={copy.courseName}
+                            name="title"
+                            rules={[{ required: true }]}
+                          >
+                            <Input size="large" />
+                          </Form.Item>
+
+                          <Form.Item label={copy.description} name="description">
+                            <Input.TextArea rows={4} />
+                          </Form.Item>
+
+                          <Form.Item label={copy.credits} name="credits">
+                            <InputNumber
+                              min={1}
+                              max={10}
+                              size="large"
+                              style={{ width: '100%' }}
+                            />
+                          </Form.Item>
+
+                          <Form.Item
+                            label={copy.courseType}
+                            name="public"
+                            valuePropName="checked"
+                          >
+                            <Switch
+                              checkedChildren={copy.publicLabel}
+                              unCheckedChildren={copy.privateLabel}
+                            />
+                          </Form.Item>
+
+                          <Form.Item noStyle shouldUpdate>
+                            {(form) =>
+                              !form.getFieldValue('public') ? (
+                                <Form.Item
+                                  label={copy.assignClassrooms}
+                                  name="classroomIds"
+                                >
+                                  <Select
+                                    mode="multiple"
+                                    size="large"
+                                    placeholder={copy.assignClassroomsPlaceholder}
+                                    options={classroomList.map((classroom) => ({
+                                      label: classroom.name,
+                                      value: classroom.id,
+                                    }))}
+                                    notFoundContent={copy.noClassrooms}
+                                  />
+                                </Form.Item>
+                              ) : null
+                            }
+                          </Form.Item>
+
+                          <Button type="primary" htmlType="submit" size="large">
+                            {copy.saveChanges}
+                          </Button>
+                        </Form>
+                      </Card>
+                    </div>
+                  ),
+                }
+              : null,
+            {
+              key: '3',
+              label: copy.tabGrades,
+              children: <GradeBoard courseId={courseId} />,
+            },
+          ].filter(Boolean)}
+        />
+      </Content>
+
+      <Modal
+        title={editingChapter ? copy.editChapter : copy.createChapter}
+        open={isChapterModalVisible}
+        onCancel={closeChapterModal}
+        footer={null}
+        destroyOnClose
+      >
+        <Form
+          form={chapterForm}
+          layout="vertical"
+          onFinish={handleSaveChapter}
+          style={{ marginTop: '20px' }}
+        >
+          <Form.Item
+            name="title"
+            label={copy.chapterName}
+            rules={[{ required: true, message: copy.chapterRequired }]}
+          >
+            <Input size="large" placeholder={copy.chapterPlaceholder} />
+          </Form.Item>
+          <Form.Item style={{ textAlign: 'right', marginBottom: 0 }}>
+            <Button onClick={closeChapterModal} style={{ marginRight: '10px' }}>
+              {copy.cancel}
+            </Button>
+            <Button type="primary" htmlType="submit" loading={submitLoading}>
+              {editingChapter ? copy.update : copy.saveChapter}
+            </Button>
+          </Form.Item>
+        </Form>
+      </Modal>
+
+      <Modal
+        title={editingLesson ? copy.editLesson : copy.createLesson}
+        open={isLessonModalVisible}
+        onCancel={closeLessonModal}
+        footer={null}
+        width={600}
+        destroyOnClose
+      >
+        <Form
+          form={lessonForm}
+          layout="vertical"
+          onFinish={handleSaveLesson}
+          style={{ marginTop: '20px' }}
+        >
+          <Form.Item
+            name="title"
+            label={copy.lessonName}
+            rules={[{ required: true, message: copy.lessonRequired }]}
+          >
+            <Input size="large" placeholder={copy.lessonPlaceholder} />
+          </Form.Item>
+          <Form.Item name="videoUrl" label={copy.videoLabel}>
+            <Input size="large" placeholder={copy.videoPlaceholder} />
+          </Form.Item>
+          <Form.Item name="content" label={copy.noteLabel}>
+            <Input.TextArea rows={4} placeholder={copy.notePlaceholder} />
+          </Form.Item>
+          <Form.Item label={copy.attachResource}>
+            <Upload
+              beforeUpload={(file) => {
+                setFileList([file]);
+                return false;
+              }}
+              fileList={fileList}
+              onRemove={() => setFileList([])}
+              maxCount={1}
+            >
+              <Button icon={<UploadOutlined />}>{copy.pickFile}</Button>
+            </Upload>
+          </Form.Item>
+          <Form.Item
+            style={{ textAlign: 'right', marginBottom: 0, marginTop: '30px' }}
+          >
+            <Button onClick={closeLessonModal} style={{ marginRight: '10px' }}>
+              {copy.cancel}
+            </Button>
+            <Button type="primary" htmlType="submit" loading={submitLoading}>
+              {editingLesson ? copy.updateLesson : copy.saveLesson}
+            </Button>
+          </Form.Item>
+        </Form>
+      </Modal>
+    </Layout>
+  );
+};
+
+export default CourseDetail;
+</file>
+
+<file path="src/features/courses/CourseList.jsx">
+import React from 'react';
+import { Card, Col, Row, Tag, Button } from 'antd';
+import { BookOutlined, UserOutlined } from '@ant-design/icons';
+
+const { Meta } = Card;
+
+// Dữ liệu mẫu (Sau này sẽ lấy từ Database MySQL qua Spring Boot)
+const sampleCourses = [
+  {
+    id: 1,
+    title: 'An toàn thông tin cơ bản',
+    teacher: 'Thầy Nguyễn Đức Lộc',
+    image: 'https://api.dicebear.com/7.x/shapes/svg?seed=security',
+    tag: 'Mật mã học'
+  },
+  {
+    id: 2,
+    title: 'Lập trình React.js xịn xò',
+    teacher: 'Gemini AI',
+    image: 'https://api.dicebear.com/7.x/shapes/svg?seed=react',
+    tag: 'Frontend'
+  },
+  {
+    id: 3,
+    title: 'Cơ sở dữ liệu MySQL',
+    teacher: 'Admin LMS',
+    image: 'https://api.dicebear.com/7.x/shapes/svg?seed=database',
+    tag: 'Backend'
+  }
+];
+
+const CourseList = () => {
+  return (
+    <div style={{ padding: '30px' }}>
+      <h2 style={{ marginBottom: '20px' }}><BookOutlined /> Danh sách khóa học hiện có</h2>
+      <Row gutter={[16, 24]}>
+        {sampleCourses.map(course => (
+          <Col xs={24} sm={12} md={8} key={course.id}>
+            <Card
+              hoverable
+              cover={<img alt="course" src={course.image} style={{ height: 150, objectFit: 'cover' }} />}
+              actions={[
+                <Button type="primary">Vào học ngay</Button>
+              ]}
+            >
+              <Tag color="blue" style={{ marginBottom: '10px' }}>{course.tag}</Tag>
+              <Meta 
+                title={course.title} 
+                description={<span><UserOutlined /> Giảng viên: {course.teacher}</span>} 
+              />
+            </Card>
+          </Col>
+        ))}
+      </Row>
+    </div>
+  );
+};
+
+export default CourseList;
+</file>
+
+<file path="src/features/courses/Courselist1.jsx">
+import React, { useEffect, useState } from 'react';
+import {
+  Card,
+  Col,
+  Row,
+  Tag,
+  Button,
+  Typography,
+  Divider,
+  message,
+  Empty,
+  Popconfirm,
+  Modal,
+  Form,
+  Input,
+  InputNumber,
+} from 'antd';
+import {
+  BookOutlined,
+  UserOutlined,
+  DeleteOutlined,
+  PlusOutlined,
+  TeamOutlined,
+} from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
+import { api } from '../../lib/api';
+import {
+  getStoredUser,
+  isAdmin,
+  isStudent,
+  isTeacher,
+} from '../../lib/auth';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const { Title, Text } = Typography;
+
+const CourseList1 = () => {
+  const [publicCourses, setPublicCourses] = useState([]);
+  const [privateCourses, setPrivateCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [submitLoading, setSubmitLoading] = useState(false);
+
+  const navigate = useNavigate();
+  const [form] = Form.useForm();
+  const currentUser = getStoredUser();
+  const { locale } = useLanguage();
+
+  const copy =
+    locale === 'en'
+      ? {
+          fetchError: 'Unable to load course list',
+          deleteSuccess: 'Course deleted successfully',
+          deleteError: 'Failed to delete course',
+          createSuccess: 'Course created successfully',
+          createError: 'An error occurred while creating the course',
+          enter: 'Open',
+          deleteConfirm: 'Delete this course?',
+          credits: 'credits',
+          published: 'Published',
+          draft: 'Draft',
+          publicCourse: 'Shared course',
+          privateCourse: 'Private course',
+          teacher: 'Lecturer',
+          unassigned: 'Unassigned',
+          classroom: 'Class',
+          title: 'Course Library',
+          createButton: 'Create new course',
+          publicSection: '1. SHARED COURSES',
+          adminSection: '2. COURSE MANAGEMENT FOR ALL CLASSES',
+          teacherSection: '2. CLASSES YOU TEACH',
+          studentSection: '2. MY COURSES',
+          emptyPublic: 'No shared courses yet',
+          emptyPrivate: 'No private courses available',
+          modalTitle: 'Create a new course',
+          courseName: 'Course title',
+          courseNameRequired: 'Please enter the course title.',
+          courseNamePlaceholder: 'Example: Intro to Java Programming',
+          description: 'Description',
+          descriptionPlaceholder: 'Enter a short description...',
+          creditsLabel: 'Credits',
+          cancel: 'Cancel',
+          add: 'Create',
+        }
+      : {
+          fetchError: 'Không thể tải danh sách bài giảng',
+          deleteSuccess: 'Đã xóa bài giảng thành công',
+          deleteError: 'Lỗi khi xóa bài giảng',
+          createSuccess: 'Thêm môn học thành công',
+          createError: 'Có lỗi xảy ra khi thêm môn học',
+          enter: 'Vào học',
+          deleteConfirm: 'Xác nhận xóa bài giảng?',
+          credits: 'tín chỉ',
+          published: 'Đã xuất bản',
+          draft: 'Đang soạn thảo',
+          publicCourse: 'Học chung',
+          privateCourse: 'Học riêng',
+          teacher: 'GV',
+          unassigned: 'Chưa gán',
+          classroom: 'Lớp',
+          title: 'Hệ thống bài giảng',
+          createButton: 'Tạo bài giảng mới',
+          publicSection: '1. BÀI GIẢNG CHUNG',
+          adminSection: '2. QUẢN LÝ BÀI GIẢNG CÁC LỚP',
+          teacherSection: '2. CÁC LỚP ĐANG DẠY',
+          studentSection: '2. MÔN HỌC CỦA TÔI',
+          emptyPublic: 'Chưa có bài giảng chung nào',
+          emptyPrivate: 'Không có bài giảng riêng nào',
+          modalTitle: 'Tạo mới',
+          courseName: 'Tên bài giảng / Môn học',
+          courseNameRequired: 'Vui lòng nhập tên bài giảng!',
+          courseNamePlaceholder: 'VD: Lập trình Java cơ bản',
+          description: 'Mô tả',
+          descriptionPlaceholder: 'Nhập mô tả ngắn...',
+          creditsLabel: 'Số tín chỉ',
+          cancel: 'Hủy',
+          add: 'Thêm',
+        };
+
+  useEffect(() => {
+    if (!currentUser) {
+      navigate('/login');
+      return;
+    }
+
+    fetchClassifiedCourses();
+  }, []);
+
+  const fetchClassifiedCourses = async () => {
+    try {
+      setLoading(true);
+      const response = await api.get(`/api/courses/classified/${currentUser.id}`);
+
+      if (isStudent(currentUser)) {
+        setPublicCourses(
+          (response.publicCourses || []).filter(
+            (course) => course.published === true,
+          ),
+        );
+        setPrivateCourses(
+          (response.privateCourses || []).filter(
+            (course) => course.published === true,
+          ),
+        );
+        return;
+      }
+
+      setPublicCourses(response.publicCourses || []);
+      setPrivateCourses(response.privateCourses || []);
+    } catch (error) {
+      message.error(copy.fetchError);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (courseId) => {
+    try {
+      await api.delete(`/api/courses/${courseId}`);
+      message.success(copy.deleteSuccess);
+      fetchClassifiedCourses();
+    } catch (error) {
+      message.error(copy.deleteError);
+    }
+  };
+
+  const handleCreateCourse = async (values) => {
+    setSubmitLoading(true);
+
+    try {
+      await api.post('/api/courses', {
+        title: values.title,
+        description: values.description,
+        credits: values.credits,
+        public: false,
+        published: false,
+        teacher: isTeacher(currentUser) ? { id: currentUser.id } : null,
+      });
+
+      message.success(copy.createSuccess);
+      setIsModalVisible(false);
+      form.resetFields();
+      fetchClassifiedCourses();
+    } catch (error) {
+      message.error(copy.createError);
+    } finally {
+      setSubmitLoading(false);
+    }
+  };
+
+  const renderCourseCard = (course) => (
+    <Col xs={24} sm={12} md={8} lg={6} key={course.id}>
+      <Card
+        hoverable
+        loading={loading}
+        cover={
+          <div
+            style={{
+              height: '160px',
+              background: '#e6f7ff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <BookOutlined style={{ fontSize: '60px', color: '#1890ff' }} />
+          </div>
+        }
+        actions={[
+          <Button type="primary" onClick={() => navigate(`/course/${course.id}`)}>
+            {copy.enter}
+          </Button>,
+          isAdmin(currentUser) && (
+            <Popconfirm
+              title={copy.deleteConfirm}
+              onConfirm={() => handleDelete(course.id)}
+            >
+              <Button type="text" danger icon={<DeleteOutlined />} />
+            </Popconfirm>
+          ),
+        ].filter(Boolean)}
+      >
+        <Card.Meta
+          title={<Text strong style={{ fontSize: '18px' }}>{course.title}</Text>}
+          description={
+            <>
+              <div style={{ margin: '8px 0' }}>
+                <Tag color="blue">
+                  {course.credits} {copy.credits}
+                </Tag>
+                <Tag color={course.published ? 'green' : 'warning'}>
+                  {course.published ? copy.published : copy.draft}
+                </Tag>
+                <Tag color={course.public ? 'gold' : 'cyan'}>
+                  {course.public ? copy.publicCourse : copy.privateCourse}
+                </Tag>
+              </div>
+              <div style={{ fontSize: '13px', color: '#595959' }}>
+                <UserOutlined /> {copy.teacher}:{' '}
+                {course.teacher?.fullName || copy.unassigned}
+              </div>
+              {!course.public && course.classrooms?.length > 0 && (
+                <div
+                  style={{
+                    fontSize: '13px',
+                    marginTop: '6px',
+                    color: '#52c41a',
+                    fontWeight: '500',
+                  }}
+                >
+                  <TeamOutlined /> {copy.classroom}:{' '}
+                  {course.classrooms.map((classroom) => classroom.name).join(', ')}
+                </div>
+              )}
+            </>
+          }
+        />
+      </Card>
+    </Col>
+  );
+
+  return (
+    <div style={{ padding: '30px 50px', background: '#f0f2f5', minHeight: '100vh' }}>
+      <div
+        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+      >
+        <Title level={2}>{copy.title}</Title>
+
+        {(isAdmin(currentUser) || isTeacher(currentUser)) && (
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            size="large"
+            onClick={() => setIsModalVisible(true)}
+          >
+            {copy.createButton}
+          </Button>
+        )}
+      </div>
+
+      <Divider orientation="left" style={{ borderColor: '#1890ff' }}>
+        <Title level={4} style={{ color: '#1890ff', margin: 0 }}>
+          {copy.publicSection}
+        </Title>
+      </Divider>
+
+      {publicCourses.length > 0 ? (
+        <Row gutter={[24, 24]}>{publicCourses.map(renderCourseCard)}</Row>
+      ) : (
+        <Empty description={copy.emptyPublic} />
+      )}
+
+      <div style={{ marginTop: '50px' }} />
+
+      <Divider orientation="left" style={{ borderColor: '#fa8c16' }}>
+        <Title level={4} style={{ color: '#fa8c16', margin: 0 }}>
+          {isAdmin(currentUser)
+            ? copy.adminSection
+            : isTeacher(currentUser)
+              ? copy.teacherSection
+              : copy.studentSection}
+        </Title>
+      </Divider>
+
+      {privateCourses.length > 0 ? (
+        <Row gutter={[24, 24]}>{privateCourses.map(renderCourseCard)}</Row>
+      ) : (
+        <Empty description={copy.emptyPrivate} />
+      )}
+
+      <Modal
+        title={<Title level={3} style={{ margin: 0 }}>{copy.modalTitle}</Title>}
+        open={isModalVisible}
+        onCancel={() => {
+          setIsModalVisible(false);
+          form.resetFields();
+        }}
+        footer={null}
+        width={500}
+        destroyOnClose
+      >
+        <Form
+          form={form}
+          layout="vertical"
+          onFinish={handleCreateCourse}
+          initialValues={{ credits: 3 }}
+          style={{ marginTop: '20px' }}
+        >
+          <Form.Item
+            label={copy.courseName}
+            name="title"
+            rules={[{ required: true, message: copy.courseNameRequired }]}
+          >
+            <Input size="large" placeholder={copy.courseNamePlaceholder} />
+          </Form.Item>
+
+          <Form.Item label={copy.description} name="description">
+            <Input.TextArea rows={3} placeholder={copy.descriptionPlaceholder} />
+          </Form.Item>
+
+          <Form.Item label={copy.creditsLabel} name="credits" rules={[{ required: true }]}>
+            <InputNumber min={1} max={10} size="large" style={{ width: '100%' }} />
+          </Form.Item>
+
+          <Form.Item
+            style={{ textAlign: 'right', marginTop: '20px', marginBottom: 0 }}
+          >
+            <Button onClick={() => setIsModalVisible(false)} style={{ marginRight: '10px' }}>
+              {copy.cancel}
+            </Button>
+            <Button type="primary" htmlType="submit" loading={submitLoading}>
+              {copy.add}
+            </Button>
+          </Form.Item>
+        </Form>
+      </Modal>
+    </div>
+  );
+};
+
+export default CourseList1;
+</file>
+
+<file path="src/features/courses/CreateCourse1.jsx">
+import React, { useState } from 'react';
+import axios from 'axios';
+
+import { 
+  Form, 
+  Input, 
+  Button, 
+  Card, 
+  message, 
+  Divider, 
+  Collapse, 
+  Space,
+  List, 
+  Avatar,
+  Tag,
+  Typography,
+  Upload // Đã có Upload ở đây
+} from 'antd';
+
+// Nhớ import thêm UploadOutlined
+import { MessageOutlined, LikeOutlined, EditOutlined, UploadOutlined } from '@ant-design/icons';
+
+const { Panel } = Collapse;
+
+const CreateCourse1 = () => {
+  const [courseId, setCourseId] = useState(null); 
+  const [chapters, setChapters] = useState([]); 
+  
+  // Kiểm tra an toàn để tránh lỗi trang trắng nếu chưa đăng nhập
+  const userString = localStorage.getItem('lms_user');
+  const user = userString ? JSON.parse(userString) : null;
+
+  const onFinishCourse = (values) => {
+    if (!user) return message.error("Vui lòng đăng nhập lại!");
+    
+    
+    axios.post('http://localhost:8080/api/courses/create', values)
+      .then(res => {
+        setCourseId(res.data.id);
+        message.success("Đã tạo môn học! Bây giờ hãy thêm các chương.");
+      })
+      .catch(err => {
+          console.error("Lỗi:", err.response);
+          message.error("Lỗi tạo môn học");
+      });
+  };
+
+  // --- 2. TẠO CHƯƠNG ---
+  const onFinishChapter = (values) => {
+    axios.post(`http://localhost:8080/api/chapters/course/${courseId}`, values)
+      .then(res => {
+        setChapters([...chapters, { ...res.data, lessons: [] }]);
+        message.success("Đã thêm chương mới!");
+      })
+      .catch(() => message.error("Lỗi thêm chương"));
+  };
+
+  // --- 3. TẠO BÀI HỌC ---
+  const onFinishLesson = (chapterId, values) => {
+    axios.post(`http://localhost:8080/api/lessons/chapter/${chapterId}`, values)
+      .then(res => {
+        const updatedChapters = chapters.map(ch => {
+          if (ch.id === chapterId) {
+            return { ...ch, lessons: [...(ch.lessons || []), res.data] };
+          }
+          return ch;
+        });
+        setChapters(updatedChapters);
+        message.success("Đã thêm bài học!");
+      })
+      .catch(() => message.error("Lỗi thêm bài học"));
+  };
+
+  // ========================================================
+  // 4. HÀM XỬ LÝ UPLOAD FILE (2 Mũi Tên Trúng 1 Đích)
+  // ========================================================
+  const handleFileUpload = async (options, lessonId) => {
+    const { file, onSuccess, onError } = options;
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      // 1. Gửi file lên server (Lưu vào ổ cứng máy chủ)
+      const uploadRes = await axios.post('http://localhost:8080/api/files/upload', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+
+      const fileUrl = uploadRes.data; 
+
+      // 2. Lưu thông tin file (Tên + Link) vào Database của bài học này
+      await axios.post(`http://localhost:8080/api/resources/lesson/${lessonId}`, {
+        title: file.name, 
+        url: fileUrl
+      });
+
+      onSuccess("Ok");
+      message.success(`${file.name} đã được tải lên và đính kèm thành công!`);
+    } catch (err) {
+      onError({ err });
+      message.error(`Lỗi tải lên: ${err.response?.data || err.message}`);
+    }
+  };
+  // ========================================================
+
+  // Nếu chưa đăng nhập, yêu cầu người dùng đăng nhập
+  if (!user) {
+    return <div style={{ padding: '50px', textAlign: 'center' }}>Vui lòng đăng nhập để tạo khóa học!</div>;
+  }
+
+  return (
+    <div style={{ padding: '40px', maxWidth: '900px', margin: '0 auto' }}>
+      <h2 style={{ marginBottom: '30px' }}>🔨 Trình quản lý nội dung bài giảng</h2>
+
+      {/* BƯỚC 1: TẠO MÔN */}
+      <Card title="Bước 1: Thông tin môn học" style={{ marginBottom: '20px' }}>
+        <Form onFinish={onFinishCourse} layout="vertical" disabled={courseId !== null}>
+          <Form.Item name="title" label="Tên môn học" rules={[{ required: true, message: 'Vui lòng nhập tên môn!' }]}>
+            <Input placeholder="Nhập tên môn học..." />
+          </Form.Item>
+          <Form.Item name="description" label="Mô tả">
+            <Input.TextArea placeholder="Mô tả ngắn gọn về môn này..." />
+          </Form.Item>
+          <Button type="primary" htmlType="submit" disabled={courseId !== null}>Khởi tạo môn học</Button>
+        </Form>
+      </Card>
+
+      {/* BƯỚC 2 & 3: CHỈ HIỆN KHI ĐÃ CÓ MÔN */}
+      {courseId && (
+        <div style={{ marginTop: '30px' }}>
+          <Divider orientation="left">Bước 2 & 3: Thêm Chương và Bài giảng</Divider>
+          
+          <Card title="Thêm chương mới" style={{ marginBottom: '20px', border: '1px dashed #1890ff' }}>
+            <Form onFinish={onFinishChapter} layout="inline">
+              <Form.Item name="title" rules={[{ required: true, message: 'Nhập tên chương!' }]}>
+                <Input placeholder="Tên chương..." style={{ width: '300px' }} />
+              </Form.Item>
+              <Button type="primary" ghost htmlType="submit">Thêm Chương</Button>
+            </Form>
+          </Card>
+
+          {/* HIỂN THỊ CẤU TRÚC CÂY */}
+          <Collapse accordion>
+            {chapters.map((chapter) => (
+              <Panel header={`📁 Chương: ${chapter.title}`} key={chapter.id}>
+                
+                {/* ĐÂY LÀ KHU VỰC DANH SÁCH BÀI HỌC ĐÃ CÓ */}
+                <div style={{ marginBottom: '15px' }}>
+                  {chapter.lessons && chapter.lessons.length > 0 ? (
+                    chapter.lessons.map((lesson, idx) => (
+                      <div 
+                        key={lesson.id} 
+                        style={{ padding: '12px', borderBottom: '1px solid #eee', backgroundColor: '#fff', marginBottom: '8px', borderRadius: '4px' }}
+                      >
+                        <div style={{ fontWeight: 'bold' }}>{idx + 1}. 📄 {lesson.title}</div>
+                        
+                        {/* CHÍNH LÀ CHỖ NÀY: Nút Upload đính kèm tài liệu cho Bài học */}
+                        <div style={{ marginTop: '10px' }}>
+                          <Upload 
+                            customRequest={(options) => handleFileUpload(options, lesson.id)}
+                            showUploadList={true} 
+                          >
+                            <Button icon={<UploadOutlined />} size="small" type="dashed">
+                              Tải tài liệu lên (PDF, Word, Slide...)
+                            </Button>
+                          </Upload>
+                        </div>
+                        {/* KẾT THÚC NÚT UPLOAD */}
+
+                      </div>
+                    ))
+                  ) : (
+                    <div style={{ color: '#999', marginBottom: '10px' }}>Chưa có bài học nào trong chương này.</div>
+                  )}
+                </div>
+
+                {/* Form thêm bài giảng vào chương này */}
+                <div style={{ background: '#f9f9f9', padding: '15px', borderRadius: '8px' }}>
+                   <Form onFinish={(v) => onFinishLesson(chapter.id, v)} layout="vertical">
+                    <Space align="baseline">
+                      <Form.Item name="title" rules={[{ required: true, message: 'Nhập tên bài học!' }]}>
+                        <Input placeholder="Tên bài học..." />
+                      </Form.Item>
+                      <Form.Item name="videoUrl">
+                        <Input placeholder="Link Video (nếu có)..." />
+                      </Form.Item>
+                      <Button type="dashed" htmlType="submit">Thêm Bài học</Button>
+                    </Space>
+                  </Form>
+                </div>
+              </Panel>
+            ))}
+          </Collapse>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default CreateCourse1;
+</file>
+
+<file path="src/features/courses/GradeBoard.jsx">
+import React, { useEffect, useState } from 'react';
+import { Table, InputNumber, Button, message, Space, Tag, Typography } from 'antd';
+import { SaveOutlined } from '@ant-design/icons';
+import { api } from '../../lib/api';
+import { getStoredUser, isTeacherOrAdmin } from '../../lib/auth';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const { Text } = Typography;
+
+const GradeBoard = ({ courseId }) => {
+  const user = getStoredUser();
+  const canEditGrades = isTeacherOrAdmin(user);
+  const { locale } = useLanguage();
+
+  const copy =
+    locale === 'en'
+      ? {
+          fetchError: 'Unable to load grade data',
+          saveSuccess: 'Grade saved successfully!',
+          saveError: 'Failed to save grade',
+          noScore: 'Not available',
+          notAssigned: 'Not set',
+          index: 'No.',
+          studentCode: 'Student ID',
+          fullName: 'Full Name',
+          total: 'Average',
+          gradeFields: [
+            { key: 'midterm', label: 'Midterm', sourceLabel: 'Giua ky', weight: 0.3 },
+            { key: 'final', label: 'Final', sourceLabel: 'Cuoi ky', weight: 0.7 },
+          ],
+        }
+      : {
+          fetchError: 'Không thể tải dữ liệu điểm',
+          saveSuccess: 'Đã lưu điểm!',
+          saveError: 'Lỗi lưu điểm',
+          noScore: 'Chưa có',
+          notAssigned: 'Chưa cấp',
+          index: 'STT',
+          studentCode: 'Mã HV',
+          fullName: 'Họ và tên',
+          total: 'Tổng kết',
+          gradeFields: [
+            { key: 'midterm', label: 'Giữa kỳ', sourceLabel: 'Giua ky', weight: 0.3 },
+            { key: 'final', label: 'Cuối kỳ', sourceLabel: 'Cuoi ky', weight: 0.7 },
+          ],
+        };
+
+  const [students, setStudents] = useState([]);
+  const [grades, setGrades] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [editingGrades, setEditingGrades] = useState({});
+
+  useEffect(() => {
+    fetchData();
+  }, [courseId]);
+
+  const fetchData = async () => {
+    setLoading(true);
+
+    try {
+      const [studentData, gradeData] = await Promise.all([
+        api.get(`/api/courses/${courseId}/students`, { userId: user.id }),
+        api.get(`/api/grades/course/${courseId}`, { userId: user.id }),
+      ]);
+
+      setStudents(studentData);
+      setGrades(gradeData);
+    } catch (error) {
+      message.error(copy.fetchError);
+      setStudents([]);
+      setGrades([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleScoreChange = (studentId, gradeName, value) => {
+    setEditingGrades((previous) => ({
+      ...previous,
+      [`${studentId}-${gradeName}`]: value,
+    }));
+  };
+
+  const saveGrade = async (studentId, gradeName) => {
+    const score = editingGrades[`${studentId}-${gradeName}`];
+
+    if (score === undefined || score === null) {
+      return;
+    }
+
+    try {
+      await api.post('/api/grades/save', undefined, {
+        params: {
+          teacherId: user.id,
+          courseId,
+          studentId,
+          gradeName,
+          score,
+        },
+      });
+
+      message.success(copy.saveSuccess);
+      fetchData();
+    } catch (error) {
+      message.error(copy.saveError);
+    }
+  };
+
+  const getScore = (studentId, gradeName) => {
+    const grade = grades.find(
+      (item) => item.student?.id === studentId && item.gradeName === gradeName,
+    );
+
+    return grade ? grade.score : null;
+  };
+
+  const columns = [
+    {
+      title: copy.index,
+      key: 'stt',
+      width: 70,
+      render: (_, __, index) => index + 1,
+    },
+    {
+      title: copy.studentCode,
+      dataIndex: 'studentCode',
+      key: 'studentCode',
+      width: 120,
+      render: (text) =>
+        text ? <b>{text}</b> : <Text type="secondary">{copy.notAssigned}</Text>,
+    },
+    {
+      title: copy.fullName,
+      dataIndex: 'fullName',
+      key: 'fullName',
+    },
+    ...copy.gradeFields.map((field) => ({
+      title: field.label,
+      key: field.key,
+      render: (_, record) => {
+        const currentScore = getScore(record.id, field.sourceLabel);
+
+        if (canEditGrades) {
+          return (
+            <Space>
+              <InputNumber
+                min={0}
+                max={10}
+                step={0.5}
+                defaultValue={currentScore}
+                onChange={(value) =>
+                  handleScoreChange(record.id, field.sourceLabel, value)
+                }
+              />
+              <Button
+                type="primary"
+                size="small"
+                icon={<SaveOutlined />}
+                onClick={() => saveGrade(record.id, field.sourceLabel)}
+              />
+            </Space>
+          );
+        }
+
+        return (
+          <Tag
+            color={
+              currentScore >= 5 ? 'success' : currentScore ? 'error' : 'default'
+            }
+          >
+            {currentScore !== null ? currentScore : copy.noScore}
+          </Tag>
+        );
+      },
+    })),
+    {
+      title: copy.total,
+      key: 'total',
+      render: (_, record) => {
+        const midterm = getScore(record.id, copy.gradeFields[0].sourceLabel);
+        const final = getScore(record.id, copy.gradeFields[1].sourceLabel);
+
+        if (midterm !== null && final !== null) {
+          const total = (
+            midterm * copy.gradeFields[0].weight +
+            final * copy.gradeFields[1].weight
+          ).toFixed(1);
+
+          return (
+            <Text strong type={total >= 5 ? 'success' : 'danger'}>
+              {total}
+            </Text>
+          );
+        }
+
+        return <Text type="secondary">-</Text>;
+      },
+    },
+  ];
+
+  return (
+    <Table
+      dataSource={students}
+      columns={columns}
+      rowKey="id"
+      loading={loading}
+      pagination={false}
+      bordered
+    />
+  );
+};
+
+export default GradeBoard;
+</file>
+
+<file path="src/features/forum/Forum.jsx">
+import React from 'react';
+import { List, Avatar, Space, Tag, Button, Input, Typography, Card } from 'antd';
+import { MessageOutlined, LikeOutlined, EditOutlined } from '@ant-design/icons';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+const { Title, Paragraph } = Typography;
+const { TextArea } = Input;
+
+const IconText = ({ icon, text }) => (
+  <Space>
+    {React.createElement(icon)}
+    {text}
+  </Space>
+);
+
+const Forum = () => {
+  const { locale } = useLanguage();
+
+  const copy =
+    locale === 'en'
+      ? {
+          title: 'Learning Discussion Forum',
+          createPost: 'Create new post',
+          quickQuestionPlaceholder:
+            'What are you currently stuck on? Share your question here...',
+          quickQuestionAction: 'Post question',
+          posts: [
+            {
+              id: 1,
+              author: 'Nguyen Duc Anh',
+              avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Anh',
+              title: 'Simulating Shor’s algorithm on Qiskit for RSA factorization',
+              content:
+                'Hello everyone, I am working on a quantum computing research topic. When I simulate Shor’s algorithm with large bit sizes on Qiskit, memory usage often overflows. Has anyone optimized this workflow before?',
+              tags: ['Quantum Computing', 'Cryptography', 'Qiskit'],
+              replies: 12,
+              likes: 45,
+            },
+            {
+              id: 2,
+              author: 'Chau Anh',
+              avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=ChauAnh',
+              title: 'How to set up Facebook Ads tracking pixel for an Ao Dai landing page',
+              content:
+                'I am building an online shop and the tracking pixel setup on my landing page keeps failing. If anyone has experience with digital marketing or conversion tracking, I would love some guidance.',
+              tags: ['Facebook Ads', 'Marketing', 'Landing Page'],
+              replies: 8,
+              likes: 24,
+            },
+            {
+              id: 3,
+              author: 'Tran Van A',
+              avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=B',
+              title: 'Looking for study strategies for the national physics olympiad',
+              content:
+                'I plan to join the national physics olympiad this year. If anyone has a study roadmap for mechanics and electromagnetism, please share your experience.',
+              tags: ['Physics', 'Olympiad'],
+              replies: 5,
+              likes: 18,
+            },
+          ],
+        }
+      : {
+          title: 'Diễn đàn trao đổi học tập',
+          createPost: 'Tạo bài viết mới',
+          quickQuestionPlaceholder:
+            'Bạn đang thắc mắc điều gì? Hãy đặt câu hỏi tại đây...',
+          quickQuestionAction: 'Đăng câu hỏi',
+          posts: [
+            {
+              id: 1,
+              author: 'Nguyễn Đức Anh',
+              avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Anh',
+              title: 'Mô phỏng thuật toán Shor trên Qiskit để phân tích số nguyên RSA',
+              content:
+                'Chào mọi người, mình đang làm nghiên cứu khoa học về lượng tử. Khi chạy mô phỏng thuật toán Shor với số bit lớn trên Qiskit thì hay bị tràn bộ nhớ. Có ai có kinh nghiệm tối ưu bộ nhớ trên nền tảng này không?',
+              tags: ['Điện toán lượng tử', 'Mật mã', 'Qiskit'],
+              replies: 12,
+              likes: 45,
+            },
+            {
+              id: 2,
+              author: 'Châu Anh',
+              avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=ChauAnh',
+              title: 'Hỏi về cách cài tracking pixel Facebook Ads cho landing page Áo Dài',
+              content:
+                'Mình đang mở shop Áo Dài online nhưng phần gắn mã tracking pixel vào landing page để đo lường chuyển đổi đang bị lỗi. Bạn nào rành về digital marketing chỉ mình với!',
+              tags: ['Facebook Ads', 'Marketing', 'Landing Page'],
+              replies: 8,
+              likes: 24,
+            },
+            {
+              id: 3,
+              author: 'Trần Văn A',
+              avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=B',
+              title: 'Xin kinh nghiệm ôn thi Olympic Vật lý Sinh viên toàn quốc',
+              content:
+                'Sắp tới mình dự định tham gia kỳ thi Olympic Vật lý. Có tiền bối nào từng thi chia sẻ lộ trình ôn tập cơ học và điện từ học giúp mình với ạ.',
+              tags: ['Vật lý', 'Olympic'],
+              replies: 5,
+              likes: 18,
+            },
+          ],
+        };
+
+  return (
+    <div style={{ padding: '30px', maxWidth: '1000px', margin: '0 auto' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '20px',
+        }}
+      >
+        <Title level={2}>{copy.title}</Title>
+        <Button type="primary" icon={<EditOutlined />} size="large">
+          {copy.createPost}
+        </Button>
+      </div>
+
+      <Card style={{ marginBottom: '30px', backgroundColor: '#fafafa' }}>
+        <TextArea
+          rows={3}
+          placeholder={copy.quickQuestionPlaceholder}
+          style={{ marginBottom: '10px' }}
+        />
+        <Button type="default" style={{ float: 'right' }}>
+          {copy.quickQuestionAction}
+        </Button>
+      </Card>
+
+      <List
+        itemLayout="vertical"
+        size="large"
+        dataSource={copy.posts}
+        renderItem={(item) => (
+          <List.Item
+            key={item.id}
+            actions={[
+              <IconText icon={LikeOutlined} text={item.likes} key="like" />,
+              <IconText icon={MessageOutlined} text={item.replies} key="message" />,
+            ]}
+            style={{
+              backgroundColor: 'white',
+              padding: '20px',
+              marginBottom: '15px',
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
+            }}
+          >
+            <List.Item.Meta
+              avatar={<Avatar src={item.avatar} size={50} />}
+              title={
+                <a href={`/forum/${item.id}`} style={{ fontSize: '18px', fontWeight: 'bold' }}>
+                  {item.title}
+                </a>
+              }
+              description={
+                <Space style={{ marginTop: '5px' }}>
+                  <span style={{ fontWeight: '500', color: '#1890ff' }}>{item.author}</span>
+                  {item.tags.map((tag) => (
+                    <Tag color="blue" key={tag}>
+                      {tag}
+                    </Tag>
+                  ))}
+                </Space>
+              }
+            />
+            <Paragraph style={{ marginTop: '15px', fontSize: '15px' }}>
+              {item.content}
+            </Paragraph>
+          </List.Item>
+        )}
+      />
+    </div>
+  );
+};
+
+export default Forum;
+</file>
+
+<file path="src/i18n/LanguageContext.jsx">
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+
+const STORAGE_KEY = 'lms_language';
+
+const LanguageContext = createContext({
+  locale: 'vi',
+  setLocale: () => {},
+});
+
+export const LanguageProvider = ({ children }) => {
+  const [locale, setLocale] = useState(() => {
+    const storedLocale = localStorage.getItem(STORAGE_KEY);
+    return storedLocale === 'en' ? 'en' : 'vi';
+  });
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, locale);
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const value = useMemo(
+    () => ({
+      locale,
+      setLocale,
+    }),
+    [locale],
+  );
+
+  return (
+    <LanguageContext.Provider value={value}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = () => useContext(LanguageContext);
+</file>
+
+<file path="src/index.css">
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --text: #4a5565;
+  --text-h: #111827;
+  --bg: #ffffff;
+  --sans: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+  --heading: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font: 16px/1.55 var(--sans);
+  letter-spacing: 0.01em;
+  color-scheme: light;
+  color: var(--text-h);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: #f0f2f5;
+  color: var(--text-h);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+p {
+  margin: 0;
+}
+</file>
+
+<file path="src/lib/api.js">
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080';
+
+const buildUrl = (path, params) => {
+  const url = new URL(path, API_BASE_URL);
+
+  if (!params) {
+    return url.toString();
+  }
+
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === '') {
+      return;
+    }
+
+    if (Array.isArray(value)) {
+      value.forEach((item) => url.searchParams.append(key, item));
+      return;
+    }
+
+    url.searchParams.set(key, value);
+  });
+
+  return url.toString();
+};
+
+const parseResponse = async (response) => {
+  const contentType = response.headers.get('content-type') ?? '';
+
+  if (contentType.includes('application/json')) {
+    return response.json();
+  }
+
+  return response.text();
+};
+
+const request = async (path, options = {}) => {
+  const {
+    method = 'GET',
+    params,
+    body,
+    headers = {},
+    isFormData = false,
+  } = options;
+
+  const response = await fetch(buildUrl(path, params), {
+    method,
+    headers: isFormData
+      ? headers
+      : {
+          'Content-Type': 'application/json',
+          ...headers,
+        },
+    body:
+      body === undefined
+        ? undefined
+        : isFormData
+          ? body
+          : JSON.stringify(body),
+  });
+
+  const data = await parseResponse(response);
+
+  if (!response.ok) {
+    const error = new Error(
+      typeof data === 'string' && data ? data : 'Request failed',
+    );
+    error.status = response.status;
+    error.data = data;
+    throw error;
+  }
+
+  return data;
+};
+
+export const api = {
+  get: (path, params) => request(path, { method: 'GET', params }),
+  post: (path, body, options = {}) =>
+    request(path, { method: 'POST', body, ...options }),
+  put: (path, body, options = {}) =>
+    request(path, { method: 'PUT', body, ...options }),
+  delete: (path, params) => request(path, { method: 'DELETE', params }),
+  upload: (path, formData, params) =>
+    request(path, {
+      method: 'POST',
+      body: formData,
+      params,
+      isFormData: true,
+    }),
+};
+
+export { API_BASE_URL };
+</file>
+
+<file path="src/lib/auth.js">
+const STORAGE_KEY = 'lms_user';
+
+export const getStoredUser = () => {
+  const rawUser = localStorage.getItem(STORAGE_KEY);
+
+  if (!rawUser) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(rawUser);
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return null;
+  }
+};
+
+export const setStoredUser = (user) => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+};
+
+export const clearStoredUser = () => {
+  localStorage.removeItem(STORAGE_KEY);
+};
+
+export const getRoleName = (user) => user?.role?.name ?? null;
+
+export const isAdmin = (user) => getRoleName(user) === 'ROLE_ADMIN';
+export const isTeacher = (user) => getRoleName(user) === 'ROLE_TEACHER';
+export const isStudent = (user) => getRoleName(user) === 'ROLE_STUDENT';
+export const isTeacherOrAdmin = (user) => isTeacher(user) || isAdmin(user);
+
+export const getRoleLabel = (role, locale = 'vi') => {
+  if (!role) {
+    return locale === 'en' ? 'Guest' : 'Khách';
+  }
+
+  if (role.name === 'ROLE_ADMIN') {
+    return locale === 'en' ? 'Administrator' : 'Quản trị viên';
+  }
+
+  if (role.name === 'ROLE_TEACHER') {
+    return locale === 'en' ? 'Lecturer' : 'Giảng viên';
+  }
+
+  return locale === 'en' ? 'Student' : 'Học viên';
+};
+</file>
+
+<file path="src/main.jsx">
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+    <App />
+)
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+</files>
